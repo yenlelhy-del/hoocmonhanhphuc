@@ -1,29 +1,185 @@
-// Google Apps Script: nhận đăng ký từ landing page "Hoocmon Hạnh Phúc" và ghi vào Google Sheet.
-// Cách dùng: xem README.md, mục "Bước 1".
+// Google Apps Script: nhận đăng ký từ landing page "Hoocmon Hạnh Phúc",
+// ghi vào Google Sheet và gửi email xác nhận cho người đăng ký.
 
 const SHEET_NAME = 'Dang ky';
+const HEADERS = ['Thời gian', 'Họ tên', 'SĐT (Zalo)', 'Năm sinh', 'Câu hỏi cho bác sĩ',
+                 'Nguồn', 'Đồng ý tổng hợp quiz', 'Điểm quiz', 'Mức quiz', 'Người giới thiệu',
+                 'Email', 'Đã gửi email xác nhận'];
+
+const EVENT = {
+  title: 'Hoocmon Hạnh Phúc · Workshop sức khoẻ nữ giới',
+  when: '14:00 – 17:00, Thứ Bảy 12/12/2026',
+  startUtc: '20261212T070000Z',   // 14:00 giờ Việt Nam
+  endUtc: '20261212T100000Z',     // 17:00 giờ Việt Nam
+  place: 'Phòng Event 4, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội',
+  speaker: 'TS.BS Phan Chí Thành – Trưởng khoa Nam học và Y học giới tính, Bệnh viện Phụ sản Trung ương',
+  organizer: 'Phòng Hương Nguyễn HN26 – Manulife Việt Nam',
+  site: 'https://hoocmonhanhphuc.vercel.app',
+  banner: 'https://hoocmonhanhphuc.vercel.app/assets/email-banner.png'
+};
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
+  let row, sheet;
+  const p = (e && e.parameter) || {};
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
-    if (!sheet) {
-      sheet = ss.insertSheet(SHEET_NAME);
-      sheet.appendRow(['Thời gian', 'Họ tên', 'SĐT (Zalo)', 'Năm sinh', 'Câu hỏi cho bác sĩ',
-                       'Nguồn', 'Đồng ý tổng hợp quiz', 'Điểm quiz', 'Mức quiz', 'Người giới thiệu']);
-      sheet.setFrozenRows(1);
-    }
-    const p = e.parameter || {};
-    const clean = v => String(v || '').slice(0, 1000).replace(/^[=+\-@]/, "'$&");
+    sheet = getSheet_();
+    const consent = p.consent === 'yes';
     sheet.appendRow([
-      Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'), clean(p.name), "'" + clean(p.phone), clean(p.birthYear), clean(p.question),
-      clean(p.source), clean(p.consent), clean(p.quizScore), clean(p.quizLevel), clean(p.referrer)
+      Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'),
+      clean_(p.name), "'" + String(p.phone || '').slice(0, 20), clean_(p.birthYear), clean_(p.question),
+      clean_(p.source), consent ? 'yes' : 'no',
+      consent ? clean_(p.quizScore) : '', consent ? clean_(p.quizLevel) : '',
+      clean_(p.referrer), clean_(p.email), ''
     ]);
-    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
-      .setMimeType(ContentService.MimeType.JSON);
+    row = sheet.getLastRow();
   } finally {
     lock.releaseLock();
   }
+
+  let sent = 'không có email';
+  const email = String(p.email || '').trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    try {
+      sendConfirmation_(email, p);
+      sent = 'đã gửi';
+    } catch (err) {
+      sent = 'lỗi: ' + String(err).slice(0, 200);
+    }
+  }
+  sheet.getRange(row, 12).setValue(sent);
+
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, email: sent }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME, 0);
+    sheet.appendRow(HEADERS);
+    sheet.setFrozenRows(1);
+  } else {
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  }
+  return sheet;
+}
+
+function clean_(v) {
+  return String(v || '').slice(0, 1000).replace(/^[=+\-@]/, "'$&");
+}
+
+function esc_(v) {
+  return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function calendarLink_() {
+  const q = {
+    action: 'TEMPLATE',
+    text: EVENT.title,
+    dates: EVENT.startUtc + '/' + EVENT.endUtc,
+    details: 'Diễn giả: ' + EVENT.speaker + '\nChương trình do ' + EVENT.organizer + ' tổ chức.\n' + EVENT.site,
+    location: EVENT.place,
+    ctz: 'Asia/Ho_Chi_Minh'
+  };
+  return 'https://calendar.google.com/calendar/render?' +
+    Object.keys(q).map(k => k + '=' + encodeURIComponent(q[k])).join('&');
+}
+
+function icsBlob_() {
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hoocmon Hanh Phuc//VN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:hoocmon-hanh-phuc-20261212@hoocmonhanhphuc.vercel.app',
+    'DTSTAMP:' + Utilities.formatDate(new Date(), 'UTC', "yyyyMMdd'T'HHmmss'Z'"),
+    'DTSTART:' + EVENT.startUtc, 'DTEND:' + EVENT.endUtc,
+    'SUMMARY:' + EVENT.title,
+    'LOCATION:' + EVENT.place.replace(/,/g, '\\,'),
+    'DESCRIPTION:Diễn giả: ' + EVENT.speaker.replace(/,/g, '\\,') + '\\n' + EVENT.site,
+    'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Ngày mai: Hoocmon Hạnh Phúc', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  return Utilities.newBlob(ics, 'text/calendar', 'Hoocmon-Hanh-Phuc-12-12-2026.ics');
+}
+
+function sendConfirmation_(email, p) {
+  const name = esc_(String(p.name || '').trim() || 'bạn');
+  const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Toà MClass, 106 Chùa Láng, Hà Nội');
+  const cal = calendarLink_();
+
+  let quiz = '';
+  if (p.quizLevel) {
+    quiz =
+      '<tr><td style="padding:0 32px 8px">' +
+      '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#2E1A2F;border-radius:18px">' +
+      '<tr><td style="padding:24px 24px 22px;color:#FBEFF3;font-family:Arial,Helvetica,sans-serif">' +
+      '<p style="margin:0;font-size:11px;letter-spacing:3px;color:#D8B57A">CHỈ SỐ HOOCMON HẠNH PHÚC CỦA BẠN</p>' +
+      '<p style="margin:8px 0 6px;font-family:Georgia,serif;font-style:italic;font-size:24px;line-height:1.25;color:#F7A8C0">' + esc_(p.quizLevel) + '</p>' +
+      (p.quizScore !== undefined && p.quizScore !== '' ? '<p style="margin:0 0 10px;font-size:13px;color:#E3CBD6">Điểm: ' + esc_(p.quizScore) + '/20</p>' : '') +
+      '<p style="margin:0;font-size:15px;line-height:1.6;color:#FBEFF3">' + esc_(p.quizText || '') + '</p>' +
+      '<p style="margin:12px 0 0;font-size:12px;color:#CDB3C0">Kết quả chỉ mang tính tham khảo, không thay thế chẩn đoán y khoa. Tại workshop, bác sĩ sẽ giải thích vì sao những thay đổi này xảy ra và bạn có thể làm gì.</p>' +
+      '</td></tr></table></td></tr>';
+  }
+
+  const row = (label, value) =>
+    '<tr><td style="padding:10px 0;border-bottom:1px solid #F3D9E2;font-size:13px;color:#8A5A72;width:96px;vertical-align:top">' + label +
+    '</td><td style="padding:10px 0;border-bottom:1px solid #F3D9E2;font-size:15px;color:#2E1A2F;vertical-align:top">' + value + '</td></tr>';
+
+  const html =
+    '<!doctype html><html><body style="margin:0;padding:0;background:#F6E7EC">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F6E7EC"><tr><td align="center" style="padding:24px 12px">' +
+    '<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#FDEEF2;border-radius:24px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">' +
+    '<tr><td style="background:#2E1A2F"><img src="' + EVENT.banner + '" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>' +
+    '<tr><td style="background:#2E1A2F;padding:0 32px 30px;color:#FBEFF3">' +
+    '<p style="margin:0;font-size:11px;letter-spacing:3px;color:#D8B57A">XÁC NHẬN ĐĂNG KÝ</p>' +
+    '<p style="margin:8px 0 0;font-family:Georgia,serif;font-size:36px;line-height:1.05">Hoocmon <i style="color:#F7A8C0">Hạnh Phúc</i></p>' +
+    '<p style="margin:6px 0 0;font-family:Georgia,serif;font-style:italic;font-size:18px;color:#FBCFDC">Hiểu mình từ thuở 30</p>' +
+    '</td></tr>' +
+    '<tr><td style="padding:28px 32px 8px;color:#2E1A2F">' +
+    '<p style="margin:0 0 10px;font-size:17px">Chào ' + name + ',</p>' +
+    '<p style="margin:0;font-size:15px;line-height:1.65">Cảm ơn bạn đã dành một buổi chiều cho chính mình. Chỗ của bạn tại workshop đã được giữ. Dưới đây là thông tin chương trình:</p>' +
+    '</td></tr>' +
+    '<tr><td style="padding:12px 32px 4px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0">' +
+    row('Thời gian', '<b>' + EVENT.when + '</b>') +
+    row('Địa điểm', EVENT.place + '<br><a href="' + maps + '" style="color:#B0446A;font-size:13px">Xem bản đồ</a>') +
+    row('Diễn giả', EVENT.speaker) +
+    '</table></td></tr>' +
+    '<tr><td align="center" style="padding:22px 32px 26px">' +
+    '<a href="' + cal + '" style="display:inline-block;background:#F29CB5;color:#2E1A2F;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 28px;border-radius:999px">Thêm vào Google Calendar</a>' +
+    '<p style="margin:10px 0 0;font-size:12px;color:#8A5A72">Dùng iPhone hoặc Outlook? Mở tệp lịch (.ics) đính kèm trong email này.</p>' +
+    '</td></tr>' +
+    quiz +
+    '<tr><td style="padding:20px 32px 8px;color:#2E1A2F;font-size:14px;line-height:1.65">' +
+    '<p style="margin:0 0 6px"><b>Trước buổi workshop</b></p>' +
+    '<p style="margin:0">• Chúng mình sẽ nhắn Zalo nhắc lịch trước một ngày.<br>• Bạn có thể gửi trước câu hỏi muốn bác sĩ giải đáp, mọi câu hỏi đều được giữ ẩn danh.<br>• Rủ thêm cô bạn thân, vì những chuyện thế này luôn dễ nghe hơn khi có nhau: <a href="' + EVENT.site + '/kham-pha" style="color:#B0446A">' + EVENT.site.replace('https://', '') + '/kham-pha</a></p>' +
+    '</td></tr>' +
+    '<tr><td style="padding:24px 32px 28px;font-size:12px;line-height:1.6;color:#8A5A72;border-top:1px solid #F3D9E2">' +
+    'Chương trình do ' + EVENT.organizer + ' tổ chức. Thông tin của bạn được bảo mật và chỉ dùng cho chương trình này.' +
+    '</td></tr>' +
+    '</table></td></tr></table></body></html>';
+
+  const plain =
+    'Chào ' + (String(p.name || '').trim() || 'bạn') + ',\n\n' +
+    'Bạn đã đăng ký thành công workshop Hoocmon Hạnh Phúc.\n' +
+    'Thời gian: ' + EVENT.when + '\nĐịa điểm: ' + EVENT.place + '\nDiễn giả: ' + EVENT.speaker + '\n\n' +
+    'Thêm vào Google Calendar: ' + cal + '\n\n' +
+    (p.quizLevel ? 'Chỉ số Hoocmon Hạnh Phúc của bạn: ' + p.quizLevel + '\n' + (p.quizText || '') + '\n\n' : '') +
+    'Chương trình do ' + EVENT.organizer + ' tổ chức.';
+
+  MailApp.sendEmail({
+    to: email,
+    subject: 'Xác nhận đăng ký · Hoocmon Hạnh Phúc · 14:00 Thứ Bảy 12/12/2026',
+    name: 'Hoocmon Hạnh Phúc',
+    body: plain,
+    htmlBody: html,
+    attachments: [icsBlob_()]
+  });
+}
+
+// Chạy hàm này một lần trong trình soạn thảo để cấp quyền gửi email.
+function authorizeMail() {
+  MailApp.getRemainingDailyQuota();
+  getSheet_();
 }

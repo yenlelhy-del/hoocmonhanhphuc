@@ -82,7 +82,7 @@ section{scroll-margin-top:72px}
 .bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
 .bar>span{display:block;height:100%;background:var(--rose);transition:width .3s}
 label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
-input[type=text],input[type=tel],input[type=number],textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #E7C7D3;background:#FFFFFF;color:var(--plum);font:inherit;font-size:16px;font-weight:400}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #E7C7D3;background:#FFFFFF;color:var(--plum);font:inherit;font-size:16px;font-weight:400}
 input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px}
 .check input{margin-top:4px;width:18px;height:18px;flex-shrink:0;accent-color:var(--deep)}
@@ -264,6 +264,8 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <input id="f-name" name="name" type="text" autocomplete="name" required>
 <label for="f-phone">Số điện thoại (Zalo)</label>
 <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx">
+<label for="f-email">Email <span style="font-weight:300">(để nhận xác nhận và lịch chương trình)</span></label>
+<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="ban@email.com">
 <label for="f-year">Năm sinh</label>
 <input id="f-year" name="birthYear" type="number" inputmode="numeric" min="1950" max="2010" placeholder="Ví dụ: 1990">
 <label for="f-ref">Người giới thiệu / Bạn biết chương trình từ ai? <span style="font-weight:300">(không bắt buộc)</span></label>
@@ -278,7 +280,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <div id="reg-done" class="hidden" aria-live="polite" style="text-align:center;margin-top:16px">
 <p class="serif" style="margin:0;font-weight:600;font-size:28px">Hẹn gặp bạn nhé 🌷</p>
 <p style="margin:8px 0 0">14:00 Thứ Bảy 12/12/2026<br>Phòng Event 4, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội</p>
-<p style="margin:8px 0 16px;font-size:14px">Chúng mình sẽ nhắn Zalo nhắc lịch trước một ngày.</p>
+<p style="margin:8px 0 16px;font-size:14px">Email xác nhận kèm lịch chương trình đã được gửi tới hộp thư của bạn (nếu chưa thấy, bạn kiểm tra thêm mục Quảng cáo hoặc Spam nhé). Chúng mình cũng sẽ nhắn Zalo nhắc lịch trước một ngày.</p>
 <button type="button" class="btn btn-block" id="share-btn">Gửi cho cô bạn thân</button>
 </div>
 </div>
@@ -352,7 +354,7 @@ function showQ(){
 function showResult(){
   const score = answers.reduce((a,b)=>a+(b||0),0);
   const lv = LEVELS.find(l=>score<=l.max);
-  result = {score, level: lv.title};
+  result = {score, level: lv.title, text: lv.text};
   $("quiz-q").classList.add("hidden"); $("quiz-result").classList.remove("hidden");
   $("res-title").textContent = lv.title; $("res-text").textContent = lv.text;
   $("res-shadow").setAttribute("cx", lv.shadow[0]); $("res-shadow").setAttribute("cy", lv.shadow[1]);
@@ -370,11 +372,13 @@ $("reg-form").addEventListener("submit", async e=>{
   const phone = $("f-phone").value.replace(/[\s.\-]/g,"");
   if(!name){ err.textContent="Bạn cho mình xin họ tên nhé."; err.classList.remove("hidden"); $("f-name").focus(); return; }
   if(!/^(0|\+84)\d{9}$/.test(phone)){ err.textContent="Số điện thoại chưa đúng, bạn kiểm tra lại giúp mình nhé."; err.classList.remove("hidden"); $("f-phone").focus(); return; }
+  const email = $("f-email").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent="Email chưa đúng, bạn kiểm tra lại giúp mình nhé (để nhận xác nhận và lịch chương trình)."; err.classList.remove("hidden"); $("f-email").focus(); return; }
   if(!CONFIG.endpoint){ err.textContent="Form chưa được kết nối. Ban tổ chức cần dán đường dẫn Google Apps Script vào CONFIG."; err.classList.remove("hidden"); return; }
   const consent = $("f-consent").checked;
   const data = new URLSearchParams({
     name, phone, birthYear: $("f-year").value, question: $("f-q").value.trim(), referrer: $("f-ref").value.trim(), source,
-    quizScore: (result && consent) ? result.score : "", quizLevel: (result && consent) ? result.level : "",
+    email, quizScore: result ? result.score : "", quizLevel: result ? result.level : "", quizText: result ? result.text : "",
     consent: consent ? "yes" : "no"
   });
   $("f-submit").disabled = true; $("f-submit").textContent = "Đang gửi…";
