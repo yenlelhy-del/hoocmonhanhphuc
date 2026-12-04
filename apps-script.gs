@@ -13,6 +13,7 @@ const EVENT = {
   endUtc: '20261212T040000Z',     // 11:00 giờ Việt Nam
   place: 'Phòng Event 1-2, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội',
   speaker: 'TS.BS Phan Chí Thành – Trưởng khoa Nam học và Y học giới tính, Bệnh viện Phụ sản Trung ương',
+  host: 'Nguyễn Thị Lan Hương – Trưởng phòng Kinh doanh cấp cao, Manulife Vietnam',
   organizer: 'Phòng Hương Nguyễn HN26 – Manulife Việt Nam',
   site: 'https://hoocmonhanhphuc.vercel.app',
   banner: 'https://hoocmonhanhphuc.vercel.app/assets/email-banner.png'
@@ -133,44 +134,49 @@ function sendConfirmation_(email, p) {
     '<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#FDEEF2;border-radius:24px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">' +
     '<tr><td style="background:#2E1A2F"><img src="' + EVENT.banner + '" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>' +
     '<tr><td style="background:#2E1A2F;padding:0 32px 30px;color:#FBEFF3">' +
-    '<p style="margin:0;font-size:11px;letter-spacing:3px;color:#D8B57A">XÁC NHẬN ĐĂNG KÝ</p>' +
+    '<p style="margin:0;font-size:11px;letter-spacing:3px;color:#D8B57A">ĐÃ NHẬN ĐĂNG KÝ</p>' +
     '<p style="margin:8px 0 0;font-family:Georgia,serif;font-size:36px;line-height:1.05">Hoocmon <i style="color:#F7A8C0">Hạnh Phúc</i></p>' +
     '<p style="margin:6px 0 0;font-family:Georgia,serif;font-style:italic;font-size:18px;color:#FBCFDC">Hiểu mình từ thuở 30</p>' +
     '</td></tr>' +
     '<tr><td style="padding:28px 32px 8px;color:#2E1A2F">' +
     '<p style="margin:0 0 10px;font-size:17px">Chào ' + name + ',</p>' +
-    '<p style="margin:0;font-size:15px;line-height:1.65">Cảm ơn bạn đã dành một buổi sáng cho chính mình. Chỗ của bạn tại workshop đã được giữ. Dưới đây là thông tin chương trình:</p>' +
+    '<p style="margin:0 0 10px;font-size:15px;line-height:1.65">Cảm ơn bạn đã quan tâm và đăng ký tham dự workshop <b>Hoocmon Hạnh Phúc – Hiểu mình từ thuở 30</b>.</p>' +
+    '<p style="margin:0 0 10px;font-size:15px;line-height:1.65">Ban tổ chức đã nhận được thông tin đăng ký của bạn. Vì số lượng chỗ ngồi có hạn, BTC sẽ liên hệ với bạn qua Zalo hoặc điện thoại để xác nhận tham gia.</p>' +
+    '<p style="margin:0;font-size:15px;line-height:1.65">Dưới đây là thông tin chương trình:</p>' +
     '</td></tr>' +
     '<tr><td style="padding:12px 32px 4px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0">' +
     row('Thời gian', '<b>' + EVENT.when + '</b>') +
     row('Địa điểm', EVENT.place + '<br><a href="' + maps + '" style="color:#B0446A;font-size:13px">Xem bản đồ</a>') +
     row('Diễn giả', EVENT.speaker) +
+    row('Host', EVENT.host) +
     '</table></td></tr>' +
     '<tr><td align="center" style="padding:22px 32px 26px">' +
-    '<a href="' + cal + '" style="display:inline-block;background:#F29CB5;color:#2E1A2F;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 28px;border-radius:999px">Thêm vào Google Calendar</a>' +
-    '<p style="margin:10px 0 0;font-size:12px;color:#8A5A72">Dùng iPhone hoặc Outlook? Mở tệp lịch (.ics) đính kèm trong email này.</p>' +
+    '<a href="' + cal + '" style="display:inline-block;background:#F29CB5;color:#2E1A2F;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 28px;border-radius:999px">Lưu lịch vào Google Calendar</a>' +
+    '<p style="margin:10px 0 0;font-size:12px;color:#8A5A72">Dùng iPhone hoặc Outlook? Mở tệp lịch (.ics) đính kèm.</p>' +
     '</td></tr>' +
     quiz +
     '<tr><td style="padding:20px 32px 8px;color:#2E1A2F;font-size:14px;line-height:1.65">' +
-    '<p style="margin:0 0 6px"><b>Trước buổi workshop</b></p>' +
-    '<p style="margin:0">• Chúng mình sẽ nhắn Zalo nhắc lịch trước một ngày.<br>• Bạn có thể gửi trước câu hỏi muốn bác sĩ giải đáp, mọi câu hỏi đều được giữ ẩn danh.<br>• Rủ thêm cô bạn thân, vì những chuyện thế này luôn dễ nghe hơn khi có nhau: <a href="' + EVENT.site + '/kham-pha" style="color:#B0446A">' + EVENT.site.replace('https://', '') + '/kham-pha</a></p>' +
+    '<p style="margin:0 0 6px"><b>Những bước tiếp theo</b></p>' +
+    '<p style="margin:0">• BTC sẽ liên hệ xác nhận chỗ ngồi của bạn trong thời gian sớm nhất. Bạn để ý giúp tin nhắn Zalo nhé.<br>• Bạn có thể gửi trước câu hỏi muốn bác sĩ giải đáp. Mọi câu hỏi đều được giữ ẩn danh.<br>• Rủ thêm cô bạn thân cùng đăng ký: <a href="' + EVENT.site + '/kham-pha" style="color:#B0446A">' + EVENT.site.replace('https://', '') + '/kham-pha</a></p>' +
+    '<p style="margin:16px 0 0;font-family:Georgia,serif;font-style:italic;font-size:18px;color:#B0446A">Hẹn gặp bạn tại chương trình!</p>' +
     '</td></tr>' +
     '<tr><td style="padding:24px 32px 28px;font-size:12px;line-height:1.6;color:#8A5A72;border-top:1px solid #F3D9E2">' +
-    'Chương trình do ' + EVENT.organizer + ' tổ chức. Thông tin của bạn được bảo mật và chỉ dùng cho chương trình này.' +
+    'Thông tin của bạn được bảo mật và chỉ dùng cho chương trình này.' +
     '</td></tr>' +
     '</table></td></tr></table></body></html>';
 
   const plain =
     'Chào ' + (String(p.name || '').trim() || 'bạn') + ',\n\n' +
-    'Bạn đã đăng ký thành công workshop Hoocmon Hạnh Phúc.\n' +
-    'Thời gian: ' + EVENT.when + '\nĐịa điểm: ' + EVENT.place + '\nDiễn giả: ' + EVENT.speaker + '\n\n' +
-    'Thêm vào Google Calendar: ' + cal + '\n\n' +
+    'Cảm ơn bạn đã quan tâm và đăng ký tham dự workshop Hoocmon Hạnh Phúc – Hiểu mình từ thuở 30.\n' +
+    'Ban tổ chức đã nhận được thông tin đăng ký của bạn. Vì số lượng chỗ ngồi có hạn, BTC sẽ liên hệ với bạn qua Zalo hoặc điện thoại để xác nhận tham gia.\n\n' +
+    'Thời gian: ' + EVENT.when + '\nĐịa điểm: ' + EVENT.place + '\nDiễn giả: ' + EVENT.speaker + '\nHost: ' + EVENT.host + '\n\n' +
+    'Lưu lịch vào Google Calendar: ' + cal + '\n\n' +
     (p.quizLevel ? 'Chỉ số Hoocmon Hạnh Phúc của bạn: ' + p.quizLevel + '\n' + (p.quizText || '') + '\n\n' : '') +
-    'Chương trình do ' + EVENT.organizer + ' tổ chức.';
+    'Hẹn gặp bạn tại chương trình!';
 
   MailApp.sendEmail({
     to: email,
-    subject: 'Xác nhận đăng ký · Hoocmon Hạnh Phúc · 8:30–11:00 Thứ Bảy 12/12/2026',
+    subject: 'Hoocmon Hạnh Phúc · BTC đã nhận đăng ký của bạn',
     name: 'Hoocmon Hạnh Phúc',
     body: plain,
     htmlBody: html,

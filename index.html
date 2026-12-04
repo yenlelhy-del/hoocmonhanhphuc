@@ -326,13 +326,13 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <textarea id="f-q" name="question" rows="3"></textarea>
 <div id="consent-wrap" class="hidden"><label class="check"><input id="f-consent" type="checkbox" name="consent"> Tôi đồng ý để kết quả quiz được tổng hợp ẩn danh, giúp bác sĩ chuẩn bị nội dung sát với khán giả hơn.</label></div>
 <p id="f-err" class="err hidden" role="alert"></p>
-<button type="submit" class="btn btn-block" id="f-submit" style="margin-top:18px">Giữ chỗ của tôi</button>
+<button type="submit" class="btn btn-block" id="f-submit" style="margin-top:18px">Gửi đăng ký</button>
 <p style="margin:12px 0 0;text-align:center;font-size:13px">Rủ thêm cô bạn thân, vì có nhau dễ nghe hơn.</p>
 </form>
 <div id="reg-done" class="hidden" aria-live="polite" style="text-align:center;margin-top:16px">
-<p class="serif" style="margin:0;font-weight:600;font-size:28px">Hẹn gặp bạn nhé 🌷</p>
+<p class="serif" style="margin:0;font-weight:600;font-size:28px">BTC đã nhận đăng ký của bạn</p>
 <p style="margin:8px 0 0">8:30–11:00 Thứ Bảy 12/12/2026<br>Phòng Event 1-2, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội</p>
-<p style="margin:8px 0 16px;font-size:14px">Email xác nhận kèm lịch chương trình đã được gửi tới hộp thư của bạn (nếu chưa thấy, bạn kiểm tra thêm mục Quảng cáo hoặc Spam nhé). Chúng mình cũng sẽ nhắn Zalo nhắc lịch trước một ngày.</p>
+<p style="margin:8px 0 16px;font-size:14px">Vì số lượng chỗ ngồi có hạn, BTC sẽ liên hệ với bạn qua Zalo hoặc điện thoại để xác nhận tham gia. Thông tin chương trình đã được gửi tới email của bạn (nếu chưa thấy, bạn kiểm tra thêm mục Quảng cáo hoặc Spam nhé).</p>
 <button type="button" class="btn btn-block" id="share-btn">Gửi cho cô bạn thân</button>
 </div>
 </div>
@@ -440,7 +440,7 @@ $("reg-form").addEventListener("submit", async e=>{
     $("reg-form").classList.add("hidden"); $("reg-done").classList.remove("hidden");
   }catch(x){
     err.textContent="Gửi chưa được, bạn thử lại sau ít phút nhé."; err.classList.remove("hidden");
-    $("f-submit").disabled=false; $("f-submit").textContent="Giữ chỗ của tôi";
+    $("f-submit").disabled=false; $("f-submit").textContent="Gửi đăng ký";
   }
 });
 $("share-btn").onclick = async ()=>{
