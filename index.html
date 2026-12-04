@@ -2,28 +2,98 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hoocmon Hạnh Phúc · Hiểu mình từ thuở 30</title>
-<meta name="description" content="Workshop sức khoẻ nữ giới cùng TS.BS Phan Chí Thành. 14:00 Thứ Bảy 12/12/2026, Toà MClass, 106 Chùa Láng, Hà Nội.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E1A2F">
+<title>Hoocmon Hạnh Phúc · Hiểu mình từ thuở 30 · Workshop 12.12.2026</title>
+<meta name="description" content="Workshop sức khoẻ nữ giới cùng TS.BS Phan Chí Thành. 14:00 Thứ Bảy 12/12/2026, Phòng Event 4, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội.">
 <meta property="og:title" content="Hoocmon Hạnh Phúc · Hiểu mình từ thuở 30">
-<meta property="og:description" content="Vì sao sau 30 tuổi ham muốn thay đổi, cảm xúc thất thường và da kém tươi? Workshop cùng TS.BS Phan Chí Thành, 12/12/2026.">
-<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:description" content="Vì sao sau 30 tuổi ham muốn thay đổi, cảm xúc thất thường và da kém tươi? Workshop cùng TS.BS Phan Chí Thành, 14:00 Thứ Bảy 12/12/2026.">
+<meta property="og:image" content="https://hoocmonhanhphuc.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://hoocmonhanhphuc.vercel.app/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{--plum:#2E1A2F;--plum2:#3A2039;--line:#4A2D47;--petal:#FDEEF2;--blush:#F9D3DE;--rose:#F29CB5;--moon:#E9B8C4;--pink:#F7A8C0;--light:#FBCFDC;--gold:#D8B57A;--ink:#FBEFF3;--muted:#E3CBD6;--deep:#B0446A}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#2E1A2F;color:#FBEFF3;font-family:'Be Vietnam Pro',sans-serif;font-weight:300;font-size:16px;line-height:1.6}
-.page{max-width:480px;margin:0 auto;background:#2E1A2F;overflow:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plum);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;font-weight:300;font-size:16px;line-height:1.6}
+img,svg{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .serif{font-family:'Cormorant Garamond',serif}
-a{color:#F29CB5}a:hover{color:#FBCFDC}
-.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:999px;background:#F29CB5;color:#2E1A2F;text-decoration:none;font-weight:600;font-size:16px;border:0;font-family:inherit;cursor:pointer}
-.btn:hover{background:#F7B3C6;color:#2E1A2F}
-.btn-ghost{background:transparent;border:1px solid #F29CB5;color:#F7A8C0;font-weight:500}
-.btn-ghost:hover{background:#3A2039;color:#FBCFDC}
-.pad{padding-left:30px;padding-right:30px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+a{color:var(--rose)}a:hover{color:var(--light)}
+section{scroll-margin-top:72px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--rose);color:var(--plum);text-decoration:none;font-weight:600;font-size:16px;border:0;font-family:inherit;cursor:pointer;transition:background .2s}
+.btn:hover{background:#F7B3C6;color:var(--plum)}
+.btn-ghost{background:transparent;border:1px solid var(--rose);color:var(--pink);font-weight:500}
+.btn-ghost:hover{background:var(--plum2);color:var(--light)}
+.btn-block{display:flex;width:100%}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(46,26,47,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand i{color:var(--pink)}
+.nav-date{font-size:13px;color:var(--muted);display:none}
+.nav .btn{min-height:40px;padding:8px 18px;font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr;gap:8px;padding-bottom:48px}
+.hero-visual{position:relative;order:-1;max-width:460px;width:100%;margin:0 auto}
+.hero-visual svg.kv{display:block;width:100%;height:auto}
+.phases{position:absolute;left:0;right:0;bottom:4%;display:flex;justify-content:center;gap:22px}
+.hero h1{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(52px,9vw,96px);line-height:.95}
+.hero h1 i{color:var(--pink)}
+.tagline{margin:12px 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,3vw,32px);color:var(--light)}
+.when{margin:18px 0 26px;font-size:15px;color:var(--muted)}
+.when b{color:var(--ink);font-weight:500}
+.ctas{display:flex;flex-direction:column;gap:12px}
+/* pain + stats */
+.petal{background:var(--petal);color:var(--plum)}
+.two{display:grid;grid-template-columns:1fr;gap:32px}
+.pain{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(28px,3.6vw,40px);line-height:1.25;margin:12px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{background:var(--blush);border-radius:24px;padding:22px}
+.stat b{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(48px,6vw,64px);line-height:1}
+.stat span{display:block;margin-top:8px;font-size:14px;font-weight:400}
+.src{margin:12px 0 0;font-size:11px;color:#5A3A57}
+/* content */
+.topics{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px}
+.topic{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:24px;padding:22px}
+.topic svg{flex-shrink:0}
+.topic h3{margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;line-height:1.2}
+.topic p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+/* doctor */
+.doc{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;text-align:center}
+.doc-photo{position:relative;width:300px;height:330px;margin:0 auto}
+.doc-photo .halo{position:absolute;left:0;top:0;width:300px;height:300px;border-radius:50%;background:#F9C3D3}
+.doc-photo img{position:absolute;left:30px;top:30px;width:240px;height:300px;border-radius:120px 120px 8px 8px;object-fit:cover;object-position:50% 0%}
+.badge{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:24px;background:var(--blush);font-size:14px;font-weight:500;line-height:1.5}
+.badge i{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--deep)}
+/* strip */
+.strip{background:var(--rose);color:var(--plum);text-align:center;padding:32px 0}
+.strip p{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
+/* register */
+.reg{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+.card{background:var(--plum2);border-radius:28px;padding:26px}
+.formcard{background:var(--petal);color:var(--plum);border-radius:28px;padding:28px 24px}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;min-height:52px;padding:14px 18px;border-radius:16px;border:1px solid #5A3A57;background:var(--plum);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--rose);outline:none}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--rose);transition:width .3s}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #E7C7D3;background:#FFFFFF;color:var(--plum);font:inherit;font-size:16px;font-weight:400}
+input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px}
+.check input{margin-top:4px;width:18px;height:18px;flex-shrink:0;accent-color:var(--deep)}
+.hidden{display:none!important}
+.err{color:var(--deep);font-size:13px;margin:8px 0 0;font-weight:500}
+/* sticky mobile cta */
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(46,26,47,.96);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;transform:translateY(110%);transition:transform .3s}
+.mcta.show{transform:none}
+.mcta p{margin:0;font-size:12px;color:var(--muted);line-height:1.35;flex:1}
+.mcta .btn{min-height:46px;padding:10px 20px;font-size:15px}
+/* animation */
 .moonph{animation:moonph 3.2s ease-in-out infinite}
 @keyframes moonph{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
 .moonfloat{animation:moonfloat 5s ease-in-out infinite}
@@ -31,26 +101,55 @@ a{color:#F29CB5}a:hover{color:#FBCFDC}
 .moonglow{animation:moonglow 6s ease-in-out infinite}
 @keyframes moonglow{0%,100%{fill:#E9B8C4;opacity:.7}50%{fill:#F7A8C0;opacity:1}}
 @media (prefers-reduced-motion:reduce){.moonph,.moonfloat,.moonglow{animation:none;opacity:1}html{scroll-behavior:auto}}
-.card{background:#3A2039;border-radius:24px;padding:24px}
-.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 18px;border-radius:16px;border:1px solid #5A3A57;background:#2E1A2F;color:#FBEFF3;font:inherit;cursor:pointer}
-.opt:hover,.opt:focus-visible{border-color:#F29CB5;outline:none}
-.bar{height:4px;border-radius:4px;background:#4A2D47;overflow:hidden}
-.bar>span{display:block;height:100%;background:#F29CB5;transition:width .3s}
-label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
-input[type=text],input[type=tel],input[type=number],textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #E7C7D3;background:#FFFFFF;color:#2E1A2F;font:inherit;font-weight:400}
-input:focus,textarea:focus{outline:2px solid #F29CB5;outline-offset:1px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px}
-.check input{margin-top:4px;width:18px;height:18px;flex-shrink:0;accent-color:#B0446A}
-.hidden{display:none}
-.err{color:#B0446A;font-size:13px;margin:8px 0 0;font-weight:500}
+.pad-y{padding-top:56px;padding-bottom:56px}
+/* tablet / desktop */
+@media (min-width:640px){
+  .ctas{flex-direction:row;flex-wrap:wrap}
+  .ctas .btn{min-width:230px}
+  .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-date{display:block}
+}
+@media (min-width:900px){
+  .wrap{padding:0 40px}
+  .pad-y{padding-top:96px;padding-bottom:96px}
+  .hero{grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;min-height:calc(100vh - 64px);padding:40px 0 64px}
+  .hero-visual{order:0;max-width:520px}
+  .two{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
+  .doc{grid-template-columns:.9fr 1.1fr;text-align:left;gap:56px}
+  .doc-photo{transform:scale(1.15);transform-origin:center}
+  .reg{grid-template-columns:1fr 1fr;gap:40px}
+  .formcard{padding:36px}
+  .mcta{display:none}
+}
+@media (max-width:899px){ body{padding-bottom:76px} }
 </style>
 </head>
 <body>
-<main class="page">
 
-<!-- KEY VISUAL -->
-<section style="position:relative;height:470px">
-<svg aria-hidden="true" width="100%" height="470" viewBox="0 0 390 470" preserveAspectRatio="xMidYMid slice" style="position:absolute;left:0;top:0">
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="#top">Hoocmon <i>Hạnh Phúc</i></a>
+<span class="nav-date">14:00 · Thứ Bảy 12/12/2026 · Toà MClass</span>
+<a class="btn" href="#dang-ky">Đăng ký</a>
+</div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="wrap hero">
+<div>
+<p class="eyebrow">Workshop sức khoẻ nữ giới · 12.12.2026 · 14:00</p>
+<h1 style="margin-top:14px">Hoocmon<br><i>Hạnh Phúc</i></h1>
+<p class="tagline">Hiểu mình từ thuở 30</p>
+<p class="when"><b>14:00 Thứ Bảy 12/12/2026</b><br>Phòng Event 4, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội</p>
+<div class="ctas">
+<a href="#quiz" class="btn" data-goquiz>Khám phá chỉ số của bạn</a>
+<a href="#dang-ky" class="btn btn-ghost">Đăng ký ngay</a>
+</div>
+</div>
+<div class="hero-visual" aria-hidden="true">
+<svg class="kv" viewBox="0 0 390 470">
 <circle cx="200" cy="235" r="170" fill="none" stroke="#D8B57A" stroke-width="1"/>
 <circle class="moonglow" cx="200" cy="235" r="128" fill="#E9B8C4"/>
 <circle cx="250" cy="205" r="118" fill="#2E1A2F"/>
@@ -64,102 +163,103 @@ input:focus,textarea:focus{outline:2px solid #F29CB5;outline-offset:1px}
 </g>
 <path d="M150 415 C 190 385, 230 385, 270 415" fill="none" stroke="#E9B8C4" stroke-width="1"/>
 </svg>
-<div aria-hidden="true" style="position:absolute;left:0;right:0;top:428px;display:flex;justify-content:center;gap:22px">
+<div class="phases">
 <svg class="moonph" width="18" height="18" viewBox="0 0 18 18" style="animation-delay:0s"><circle cx="9" cy="9" r="7" fill="none" stroke="#E9B8C4"/></svg>
 <svg class="moonph" width="18" height="18" viewBox="0 0 18 18" style="animation-delay:.4s"><circle cx="9" cy="9" r="7" fill="#E9B8C4"/><circle cx="13" cy="8" r="6.5" fill="#2E1A2F"/></svg>
 <svg class="moonph" width="18" height="18" viewBox="0 0 18 18" style="animation-delay:.8s"><circle cx="9" cy="9" r="7" fill="none" stroke="#E9B8C4"/><path d="M9 2 A7 7 0 0 1 9 16 Z" fill="#E9B8C4"/></svg>
 <svg class="moonph" width="18" height="18" viewBox="0 0 18 18" style="animation-delay:1.2s"><circle cx="9" cy="9" r="7" fill="#E9B8C4"/><circle cx="2" cy="9" r="5" fill="#2E1A2F"/></svg>
 <svg class="moonph" width="18" height="18" viewBox="0 0 18 18" style="animation-delay:1.6s"><circle cx="9" cy="9" r="7" fill="#E9B8C4"/></svg>
 </div>
-<p style="position:absolute;left:30px;top:28px;margin:0;font-size:12px;letter-spacing:2px;color:#D8B57A">WORKSHOP SỨC KHOẺ NỮ GIỚI<br>12.12.2026 · 14:00</p>
-</section>
-
-<!-- HERO -->
-<section class="pad" style="padding-top:12px;padding-bottom:44px;display:flex;flex-direction:column;gap:14px">
-<h1 class="serif" style="margin:0;font-weight:500;font-size:58px;line-height:.98">Hoocmon<br><i style="color:#F7A8C0">Hạnh Phúc</i></h1>
-<p class="serif" style="margin:0;font-style:italic;font-size:24px;color:#FBCFDC">Hiểu mình từ thuở 30</p>
-<p style="margin:0 0 8px;font-size:14px;color:#E3CBD6">14:00 Thứ Bảy 12/12/2026<br>Phòng Event 4, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội</p>
-<a href="#quiz" class="btn" data-goquiz>Khám phá chỉ số của bạn</a>
-<a href="#dang-ky" class="btn btn-ghost">Đăng ký ngay</a>
-</section>
-
-<!-- PAIN -->
-<section class="pad" style="padding-top:44px;padding-bottom:44px;background:#FDEEF2;color:#2E1A2F;display:flex;flex-direction:column;gap:14px">
-<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#F29CB5"/><circle cx="24" cy="14" r="13" fill="#FDEEF2"/></svg>
-<p class="serif" style="margin:0;font-style:italic;font-weight:500;font-size:28px;line-height:1.3">Ngủ đủ vẫn mệt. Dễ cáu. Da kém tươi. Và "chuyện ấy"… không như xưa?</p>
-<p style="margin:0;font-weight:600;color:#B0446A">Có thể nội tiết đang lên tiếng.</p>
-</section>
-
-<!-- STATS -->
-<section class="pad" style="padding-top:36px;padding-bottom:28px;background:#F9D3DE;color:#2E1A2F">
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
-<div><p class="serif" style="margin:0;font-weight:600;font-size:54px;line-height:1">~35</p><p style="margin:6px 0 0;font-size:13px;font-weight:400">tuổi, nội tiết bắt đầu đổi thay</p></div>
-<div><p class="serif" style="margin:0;font-weight:600;font-size:54px;line-height:1">4/10</p><p style="margin:6px 0 0;font-size:13px;font-weight:400">phụ nữ thấy "chuyện ấy" khác xưa</p></div>
 </div>
-<p style="margin:16px 0 0;font-size:11px;color:#5A3A57">Nguồn: Shifren và cộng sự, Obstetrics &amp; Gynecology 2008; báo Lao Động.</p>
+</section>
+
+<!-- PAIN + STATS -->
+<section class="petal pad-y">
+<div class="wrap two">
+<div>
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#F29CB5"/><circle cx="24" cy="14" r="13" fill="#FDEEF2"/></svg>
+<p class="pain">Ngủ đủ vẫn mệt. Dễ cáu. Da kém tươi. Và "chuyện ấy"… không như xưa?</p>
+<p style="margin:0;font-weight:600;color:#B0446A;font-size:17px">Có thể nội tiết đang lên tiếng.</p>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b>~35</b><span>tuổi, nội tiết bắt đầu đổi thay</span></div>
+<div class="stat"><b>4/10</b><span>phụ nữ thấy "chuyện ấy" khác xưa</span></div>
+</div>
+<p class="src">Nguồn: Shifren và cộng sự, Obstetrics &amp; Gynecology 2008; báo Lao Động.</p>
+</div>
+</div>
 </section>
 
 <!-- NỘI DUNG CHÍNH -->
-<section class="pad" style="padding-top:44px;padding-bottom:44px;display:flex;flex-direction:column;gap:22px">
-<p style="margin:0;font-size:12px;letter-spacing:4px;color:#D8B57A">NỘI DUNG CHÍNH</p>
-<p class="serif" style="margin:-8px 0 0;font-style:italic;font-size:24px;line-height:1.3;color:#FBCFDC">Như vầng trăng có những pha, cơ thể phụ nữ cũng có những mùa.</p>
-<div style="display:flex;gap:16px;align-items:flex-start"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" style="flex-shrink:0"><circle cx="20" cy="20" r="18" fill="none" stroke="#D8B57A"/><circle cx="20" cy="20" r="13" fill="#F7A8C0"/><circle cx="26" cy="18" r="12" fill="#2E1A2F"/></svg><div><h3 class="serif" style="margin:0;font-weight:600;font-size:22px">Cơ thể "đổi mùa"</h3><p style="margin:2px 0 0;font-size:14px;color:#E3CBD6">Vì sao giấc ngủ, cảm xúc, ham muốn thay đổi từ tuổi 30, và người bạn đời cũng đang đổi mùa.</p></div></div>
-<div style="display:flex;gap:16px;align-items:flex-start"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" style="flex-shrink:0"><circle cx="20" cy="20" r="18" fill="none" stroke="#D8B57A"/><circle cx="20" cy="20" r="13" fill="none" stroke="#F7A8C0"/><path d="M20 7 A13 13 0 0 1 20 33 Z" fill="#F7A8C0"/></svg><div><h3 class="serif" style="margin:0;font-weight:600;font-size:22px">Khi buồng trứng "về hưu"</h3><p style="margin:2px 0 0;font-size:14px;color:#E3CBD6">Estrogen giảm ảnh hưởng thế nào tới làn da, cảm xúc, chuyện gần gũi, xương và tim mạch.</p></div></div>
-<div style="display:flex;gap:16px;align-items:flex-start"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" style="flex-shrink:0"><circle cx="20" cy="20" r="18" fill="none" stroke="#D8B57A"/><circle cx="20" cy="20" r="13" fill="#F7A8C0"/><circle cx="9" cy="20" r="8" fill="#2E1A2F"/></svg><div><h3 class="serif" style="margin:0;font-weight:600;font-size:22px">"Cửa sổ vàng" của nội tiết</h3><p style="margin:2px 0 0;font-size:14px;color:#E3CBD6">Nội tiết thay thế: ai phù hợp, khi nào nên bắt đầu, vì sao cần bác sĩ theo dõi.</p></div></div>
-<div style="display:flex;gap:16px;align-items:flex-start"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" style="flex-shrink:0"><circle cx="20" cy="20" r="18" fill="none" stroke="#D8B57A"/><circle cx="20" cy="20" r="13" fill="#F7A8C0"/><circle cx="16" cy="16" r="4" fill="#FBCFDC"/></svg><div><h3 class="serif" style="margin:0;font-weight:600;font-size:22px">Lá chắn yêu thương</h3><p style="margin:2px 0 0;font-size:14px;color:#E3CBD6">Tầm soát ung thư vú, cổ tử cung: nên làm gì, làm khi nào.</p></div></div>
+<section class="pad-y">
+<div class="wrap">
+<p class="eyebrow">Nội dung chính</p>
+<h2 class="serif" style="margin:8px 0 0;font-style:italic;font-weight:500;font-size:clamp(28px,3.6vw,42px);line-height:1.2;color:#FBCFDC;max-width:720px">Như vầng trăng có những pha, cơ thể phụ nữ cũng có những mùa.</h2>
+<div class="topics">
+<div class="topic"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#D8B57A"/><circle cx="20" cy="20" r="13" fill="#F7A8C0"/><circle cx="26" cy="18" r="12" fill="#2E1A2F"/></svg><div><h3>Cơ thể "đổi mùa"</h3><p>Vì sao giấc ngủ, cảm xúc, ham muốn thay đổi từ tuổi 30, và người bạn đời cũng đang đổi mùa.</p></div></div>
+<div class="topic"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#D8B57A"/><circle cx="20" cy="20" r="13" fill="none" stroke="#F7A8C0"/><path d="M20 7 A13 13 0 0 1 20 33 Z" fill="#F7A8C0"/></svg><div><h3>Khi buồng trứng "về hưu"</h3><p>Estrogen giảm ảnh hưởng thế nào tới làn da, cảm xúc, chuyện gần gũi, xương và tim mạch.</p></div></div>
+<div class="topic"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#D8B57A"/><circle cx="20" cy="20" r="13" fill="#F7A8C0"/><circle cx="9" cy="20" r="8" fill="#2E1A2F"/></svg><div><h3>"Cửa sổ vàng" của nội tiết</h3><p>Nội tiết thay thế: ai phù hợp, khi nào nên bắt đầu, vì sao cần bác sĩ theo dõi.</p></div></div>
+<div class="topic"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#D8B57A"/><circle cx="20" cy="20" r="13" fill="#F7A8C0"/><circle cx="16" cy="16" r="4" fill="#FBCFDC"/></svg><div><h3>Lá chắn yêu thương</h3><p>Tầm soát ung thư vú, cổ tử cung: nên làm gì, làm khi nào.</p></div></div>
+</div>
+</div>
 </section>
 
 <!-- BÁC SĨ -->
-<section class="pad" style="padding-top:48px;padding-bottom:44px;background:#FDEEF2;color:#2E1A2F;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
-<div style="position:relative;width:300px;height:330px">
-<div aria-hidden="true" style="position:absolute;left:0;top:0;width:300px;height:300px;border-radius:999px;background:#F9C3D3"></div>
-<img src="/assets/bs-thanh.jpg" alt="TS.BS Phan Chí Thành" width="240" height="300" style="position:absolute;left:30px;top:30px;display:block;width:240px;height:300px;border-radius:120px 120px 8px 8px;object-fit:cover;object-position:50% 0%">
+<section class="petal pad-y">
+<div class="wrap doc">
+<div class="doc-photo"><div class="halo" aria-hidden="true"></div><img src="/assets/bs-thanh.jpg" alt="TS.BS Phan Chí Thành" width="240" height="300" loading="lazy"></div>
+<div>
+<p class="eyebrow" style="color:#9A7A3E">Chuyên gia chia sẻ</p>
+<h2 class="serif" style="margin:8px 0 6px;font-weight:600;font-size:clamp(32px,4vw,46px);line-height:1.1">TS.BS Phan Chí Thành</h2>
+<p style="margin:0;font-size:15px;font-weight:400">Trưởng khoa Nam học và Y học giới tính<br>Bệnh viện Phụ sản Trung ương</p>
+<p class="badge">170K chị em theo dõi trên TikTok<br><i>"Bác sĩ của những câu chuyện khó nói"</i></p>
 </div>
-<h2 class="serif" style="margin:0;font-weight:600;font-size:28px;line-height:1.15">TS.BS Phan Chí Thành</h2>
-<p style="margin:0;font-size:13px;font-weight:400">Trưởng khoa Nam học và Y học giới tính<br>Bệnh viện Phụ sản Trung ương</p>
-<p style="margin:4px 0 0;padding:10px 20px;border-radius:24px;background:#F9D3DE;font-size:13px;font-weight:500;line-height:1.5">170K chị em theo dõi trên TikTok<br><i class="serif" style="font-size:16px;color:#B0446A">"Bác sĩ của những câu chuyện khó nói"</i></p>
+</div>
 </section>
 
-<section class="pad" style="padding-top:28px;padding-bottom:28px;background:#F29CB5;color:#2E1A2F;text-align:center">
-<p class="serif" style="margin:0;font-style:italic;font-weight:600;font-size:22px;line-height:1.3">Dành cho phụ nữ 30–40, bận rộn và đã lâu chưa lắng nghe chính mình.</p>
-</section>
+<div class="strip"><div class="wrap"><p>Dành cho phụ nữ 30–40, bận rộn và đã lâu chưa lắng nghe chính mình.</p></div></div>
 
-<!-- QUIZ -->
-<section id="quiz" class="pad" style="padding-top:48px;padding-bottom:40px;scroll-margin-top:0">
-<p style="margin:0;font-size:12px;letter-spacing:4px;color:#D8B57A">CHỈ SỐ HOOCMON HẠNH PHÚC</p>
-<h2 class="serif" style="margin:6px 0 14px;font-style:italic;font-weight:500;font-size:30px;line-height:1.2">Cơ thể bạn đang ở pha nào?</h2>
+<!-- QUIZ + ĐĂNG KÝ -->
+<section class="pad-y">
+<div class="wrap reg">
+
+<div id="quiz" style="scroll-margin-top:80px">
+<p class="eyebrow">Chỉ số Hoocmon Hạnh Phúc</p>
+<h2 class="serif" style="margin:8px 0 16px;font-style:italic;font-weight:500;font-size:clamp(30px,3.6vw,40px);line-height:1.15">Cơ thể bạn đang ở pha nào?</h2>
 <div class="card" id="quiz-card">
 <div id="quiz-intro">
-<p style="margin:0 0 16px;color:#F3DDE6">Cơ thể luôn gửi tín hiệu, chỉ là chúng ta ít khi dừng lại để nghe. Dành 2 phút trả lời thật lòng: không có đúng sai, và câu trả lời chỉ mình bạn biết.</p>
-<button type="button" class="btn" id="quiz-start">Bắt đầu · 10 câu</button>
+<p style="margin:0 0 18px;color:#F3DDE6">Cơ thể luôn gửi tín hiệu, chỉ là chúng ta ít khi dừng lại để nghe. Dành 2 phút trả lời thật lòng: không có đúng sai, và câu trả lời chỉ mình bạn biết.</p>
+<button type="button" class="btn btn-block" id="quiz-start">Bắt đầu · 10 câu</button>
 </div>
 <div id="quiz-q" class="hidden">
-<div style="display:flex;justify-content:space-between;font-size:13px;color:#E3CBD6;margin-bottom:8px"><span>Trong 3 tháng gần đây, bạn có thấy…</span><span id="quiz-count">1/10</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#E3CBD6;margin-bottom:8px"><span>Trong 3 tháng gần đây, bạn có thấy…</span><span id="quiz-count">1/10</span></div>
 <div class="bar"><span id="quiz-bar" style="width:10%"></span></div>
 <p id="quiz-label" style="margin:18px 0 0;font-size:12px;letter-spacing:2px;color:#D8B57A"></p>
-<p id="quiz-text" class="serif" style="margin:4px 0 6px;font-size:23px;line-height:1.3"></p>
+<p id="quiz-text" class="serif" style="margin:4px 0 6px;font-size:24px;line-height:1.3"></p>
 <div id="quiz-opts"></div>
-<button type="button" id="quiz-back" style="margin-top:14px;background:none;border:0;color:#F7A8C0;font:inherit;font-size:14px;cursor:pointer;padding:6px 0">← Câu trước</button>
+<button type="button" id="quiz-back" style="margin-top:14px;background:none;border:0;color:#F7A8C0;font:inherit;font-size:14px;cursor:pointer;padding:8px 0">← Câu trước</button>
 </div>
 <div id="quiz-result" class="hidden" aria-live="polite">
 <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="none" stroke="#D8B57A"/><circle cx="28" cy="28" r="19" fill="#F7A8C0"/><circle id="res-shadow" cx="38" cy="25" r="17" fill="#3A2039"/></svg>
 <p id="res-title" class="serif" style="margin:10px 0 6px;font-weight:600;font-size:28px;line-height:1.15"></p>
 <p id="res-text" style="margin:0 0 16px;color:#F3DDE6"></p>
-<p style="margin:0 0 16px;font-size:14px;color:#E3CBD6">TS.BS Phan Chí Thành sẽ giải thích vì sao những thay đổi này xảy ra, và bạn có thể làm gì, tại workshop 14:00 Thứ Bảy 12/12/2026.</p>
-<a href="#dang-ky" class="btn">Nhận vé tham dự</a>
+<p style="margin:0 0 18px;font-size:14px;color:#E3CBD6">TS.BS Phan Chí Thành sẽ giải thích vì sao những thay đổi này xảy ra, và bạn có thể làm gì, tại workshop 14:00 Thứ Bảy 12/12/2026.</p>
+<a href="#dang-ky" class="btn btn-block">Nhận vé tham dự</a>
 <p style="margin:12px 0 0;font-size:12px;color:#CDB3C0">Kết quả chỉ mang tính tham khảo, không thay thế chẩn đoán y khoa.</p>
 </div>
 </div>
-</section>
-
-<!-- ĐĂNG KÝ -->
-<section id="dang-ky" class="pad" style="padding-top:48px;padding-bottom:48px;background:#FDEEF2;color:#2E1A2F">
-<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
-<svg class="moonfloat" aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="none" stroke="#D8B57A"/><circle cx="36" cy="36" r="26" fill="#F7A8C0"/><circle cx="29" cy="30" r="6" fill="#FBCFDC"/><circle cx="44" cy="44" r="4" fill="#F29CB5"/></svg>
-<h2 class="serif" style="margin:0;font-style:italic;font-weight:600;font-size:32px;line-height:1.15">Dành một buổi chiều<br>cho chính mình</h2>
-<p id="seats" style="margin:0;font-size:14px;font-weight:500;color:#B0446A">Giới hạn 100 chỗ</p>
 </div>
-<form id="reg-form" novalidate style="margin-top:12px">
+
+<div id="dang-ky" class="formcard" style="scroll-margin-top:80px">
+<div style="display:flex;align-items:center;gap:14px">
+<svg class="moonfloat" aria-hidden="true" width="60" height="60" viewBox="0 0 72 72" style="flex-shrink:0"><circle cx="36" cy="36" r="34" fill="none" stroke="#D8B57A"/><circle cx="36" cy="36" r="26" fill="#F7A8C0"/><circle cx="29" cy="30" r="6" fill="#FBCFDC"/><circle cx="44" cy="44" r="4" fill="#F29CB5"/></svg>
+<div>
+<h2 class="serif" style="margin:0;font-style:italic;font-weight:600;font-size:clamp(28px,3vw,34px);line-height:1.1">Dành một buổi chiều cho chính mình</h2>
+<p id="seats" style="margin:4px 0 0;font-size:14px;font-weight:500;color:#B0446A">Giới hạn 100 chỗ</p>
+</div>
+</div>
+<form id="reg-form" novalidate style="margin-top:8px">
 <label for="f-name">Họ và tên</label>
 <input id="f-name" name="name" type="text" autocomplete="name" required>
 <label for="f-phone">Số điện thoại (Zalo)</label>
@@ -170,22 +270,33 @@ input:focus,textarea:focus{outline:2px solid #F29CB5;outline-offset:1px}
 <textarea id="f-q" name="question" rows="3"></textarea>
 <div id="consent-wrap" class="hidden"><label class="check"><input id="f-consent" type="checkbox" name="consent"> Tôi đồng ý để kết quả quiz được tổng hợp ẩn danh, giúp bác sĩ chuẩn bị nội dung sát với khán giả hơn.</label></div>
 <p id="f-err" class="err hidden" role="alert"></p>
-<button type="submit" class="btn" id="f-submit" style="margin-top:18px">Giữ chỗ của tôi</button>
+<button type="submit" class="btn btn-block" id="f-submit" style="margin-top:18px">Giữ chỗ của tôi</button>
 <p style="margin:12px 0 0;text-align:center;font-size:13px">Rủ thêm cô bạn thân, vì có nhau dễ nghe hơn.</p>
 </form>
 <div id="reg-done" class="hidden" aria-live="polite" style="text-align:center;margin-top:16px">
-<p class="serif" style="margin:0;font-weight:600;font-size:26px">Hẹn gặp bạn nhé 🌷</p>
+<p class="serif" style="margin:0;font-weight:600;font-size:28px">Hẹn gặp bạn nhé 🌷</p>
 <p style="margin:8px 0 0">14:00 Thứ Bảy 12/12/2026<br>Phòng Event 4, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội</p>
 <p style="margin:8px 0 16px;font-size:14px">Chúng mình sẽ nhắn Zalo nhắc lịch trước một ngày.</p>
-<button type="button" class="btn" id="share-btn">Gửi cho cô bạn thân</button>
+<button type="button" class="btn btn-block" id="share-btn">Gửi cho cô bạn thân</button>
+</div>
+</div>
+
 </div>
 </section>
 
-<footer class="pad" style="padding-top:22px;padding-bottom:30px;text-align:center">
-<p style="margin:0;font-size:13px;color:#E3CBD6">Phòng Event 4, Tầng 2, Toà MClass<br>106 Chùa Láng, Hà Nội</p>
-<p style="margin:12px 0 0;font-size:12px;color:#CDB3C0">Chương trình do Phòng Hương Nguyễn HN26 – Manulife Việt Nam tổ chức · Thông tin của bạn được bảo mật</p>
-</footer>
 </main>
+
+<footer style="border-top:1px solid #4A2D47;padding:28px 0 32px;text-align:center">
+<div class="wrap">
+<p style="margin:0;font-size:14px;color:#E3CBD6">Phòng Event 4, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội</p>
+<p style="margin:10px 0 0;font-size:12px;color:#CDB3C0">Chương trình do Phòng Hương Nguyễn HN26 – Manulife Việt Nam tổ chức · Thông tin của bạn được bảo mật</p>
+</div>
+</footer>
+
+<div class="mcta" id="mcta" aria-hidden="true">
+<p><b style="color:#FBEFF3">Hoocmon Hạnh Phúc</b><br>14:00 · 12/12/2026 · Toà MClass</p>
+<a href="#dang-ky" class="btn" tabindex="-1">Giữ chỗ</a>
+</div>
 
 <script>
 /* ===== CẤU HÌNH: chỉ cần sửa 2 dòng này ===== */
@@ -279,6 +390,15 @@ $("share-btn").onclick = async ()=>{
   if(navigator.share){ try{ await navigator.share({title:"Hoocmon Hạnh Phúc", text, url}); }catch(e){} }
   else { try{ await navigator.clipboard.writeText(text+" "+url); $("share-btn").textContent="Đã sao chép link 🌷"; }catch(e){} }
 };
+
+(function(){
+  const bar=document.getElementById("mcta"), hero=document.querySelector(".hero"), form=document.getElementById("dang-ky");
+  if(!("IntersectionObserver" in window)) return;
+  let pastHero=false, formVisible=false;
+  const upd=()=>{ const on=pastHero&&!formVisible; bar.classList.toggle("show",on); bar.setAttribute("aria-hidden",on?"false":"true"); bar.querySelector("a").tabIndex=on?0:-1; };
+  new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting;upd();}).observe(hero);
+  new IntersectionObserver(e=>{formVisible=e[0].isIntersecting;upd();},{threshold:.15}).observe(form);
+})();
 </script>
 </body>
 </html>
