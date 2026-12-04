@@ -163,7 +163,15 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 .opts{display:grid;gap:8px}.opt{display:flex!important;gap:10px;align-items:center;margin:0!important;padding:12px 14px;border:1px solid #E7C7D3;border-radius:14px;background:#fff;font-weight:400!important;cursor:pointer}
 .opt input{width:18px;height:18px;accent-color:#D9638A;flex-shrink:0}.opt span{color:#2E1A2F;flex:1;display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.opt em{font-style:normal;font-weight:500;color:#B0446A;white-space:nowrap}
 .opt:has(input:checked){border-color:#D9638A;background:#FDF3F6}
-@media(max-width:560px){.fee-r{grid-template-columns:1fr;gap:2px}.fee-t{font-size:20px}}</style>
+@media(max-width:560px){.fee-r{grid-template-columns:1fr;gap:2px}.fee-t{font-size:20px}}#reg-form label{margin:12px 0 5px;font-size:13.5px}
+#reg-form input[type=text],#reg-form input[type=tel],#reg-form input[type=email],#reg-form input[type=number],#reg-form textarea{padding:11px 14px;border-radius:12px;font-size:16px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.fg2 .full{grid-column:1/-1}
+.hint{font-weight:300;font-size:12px;color:#8A5A72;margin-left:4px}
+.opts{gap:6px!important}.opt{padding:9px 12px!important;border-radius:12px!important}
+.opt span{display:grid!important;grid-template-columns:1fr auto;align-items:baseline;column-gap:8px}
+.opt b{font-weight:500;font-size:14px}.opt em{grid-column:2;grid-row:1;font-size:13.5px}.opt small{grid-column:1/-1;font-size:12px;color:#8A5A72;line-height:1.3}
+.ask{margin-top:12px}.ask summary{cursor:pointer;font-size:13.5px;font-weight:500;color:#B0446A;list-style:none}.ask summary::-webkit-details-marker{display:none}.ask summary:before{content:"+ "}.ask[open] summary:before{content:"– "}.ask textarea{margin-top:8px}
+.opt input{margin-top:2px}.opt{align-items:flex-start!important}</style>
 </head>
 <body>
 
@@ -320,38 +328,26 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <p id="seats" style="margin:4px 0 0;font-size:14px;font-weight:500;color:#B0446A">Giới hạn 100 chỗ</p>
 </div>
 </div>
-<div class="fee" id="phi-tham-du">
-<p class="fee-h">Phí tham dự</p>
-<div class="fee-r"><span class="fee-t">Miễn phí</span><div><b>Khách hàng của Phòng Hương Nguyễn – Manulife Việt Nam</b><small>Một lời cảm ơn dành cho chị em đã đồng hành cùng chúng mình.</small></div></div>
-<div class="fee-r"><span class="fee-t">Miễn phí</span><div><b>Đi cùng một cô bạn thân</b><small>Chưa là khách hàng? Rủ thêm một người bạn cùng đăng ký, cả hai cùng tham dự miễn phí.</small></div></div>
-<div class="fee-r"><span class="fee-t g">100.000đ<i>/người</i></span><div><b>Các trường hợp còn lại</b><small>Dành cho hậu cần và tiệc trà, đổi lại là một buổi sáng với những kiến thức giá trị để chủ động chăm sóc sức khoẻ và nội tiết ở tuổi 30–50.</small></div></div>
-<p class="fee-n">BTC sẽ liên hệ qua Zalo để xác nhận chỗ ngồi và hình thức tham dự của bạn.</p>
+<form id="reg-form" novalidate style="margin-top:14px">
+<div class="fg2">
+<div class="full"><label for="f-name">Họ và tên</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+<div><label for="f-phone">SĐT (Zalo)</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx"></div>
+<div><label for="f-year">Năm sinh</label><input id="f-year" name="birthYear" type="number" inputmode="numeric" min="1950" max="2010" placeholder="1990"></div>
+<div class="full"><label for="f-email">Email <span class="hint">nhận thông tin và lịch chương trình</span></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="ban@email.com"></div>
+<div class="full"><label for="f-ref">Bạn biết chương trình từ ai?</label><input id="f-ref" name="referrer" type="text" required placeholder="Tên người giới thiệu, nhóm Zalo…"></div>
 </div>
-<form id="reg-form" novalidate style="margin-top:8px">
-<label for="f-name">Họ và tên</label>
-<input id="f-name" name="name" type="text" autocomplete="name" required>
-<label for="f-phone">Số điện thoại (Zalo)</label>
-<input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx">
-<label for="f-email">Email <span style="font-weight:300">(để nhận xác nhận và lịch chương trình)</span></label>
-<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="ban@email.com">
-<label for="f-year">Năm sinh</label>
-<input id="f-year" name="birthYear" type="number" inputmode="numeric" min="1950" max="2010" placeholder="Ví dụ: 1990">
-<label for="f-ref">Người giới thiệu / Bạn biết chương trình từ ai?</label>
-<input id="f-ref" name="referrer" type="text" required placeholder="Ví dụ: chị Lan, nhóm Zalo công ty…">
-<label>Hình thức tham dự</label>
+<label id="phi-tham-du">Hình thức tham dự</label>
 <div class="opts" id="f-type">
-<label class="opt"><input type="radio" name="attend" value="Khách hàng Phòng Hương Nguyễn"><span>Tôi là khách hàng của Phòng Hương Nguyễn <em>Miễn phí</em></span></label>
-<label class="opt"><input type="radio" name="attend" value="Đi cùng bạn thân"><span>Tôi đi cùng một cô bạn thân <em>Miễn phí</em></span></label>
-<label class="opt"><input type="radio" name="attend" value="Tự đăng ký (100.000đ)"><span>Tôi tự đăng ký <em>100.000đ</em></span></label>
+<label class="opt"><input type="radio" name="attend" value="Khách hàng Phòng Hương Nguyễn"><span><b>Khách hàng Phòng Hương Nguyễn</b><em>Miễn phí</em></span></label>
+<label class="opt"><input type="radio" name="attend" value="Đi cùng bạn thân"><span><b>Đi cùng một cô bạn thân</b><em>Miễn phí</em><small>Cả hai cùng miễn phí</small></span></label>
+<label class="opt"><input type="radio" name="attend" value="Tự đăng ký (100.000đ)"><span><b>Tự đăng ký</b><em>100.000đ</em><small>Hậu cần &amp; tiệc trà</small></span></label>
 </div>
-<div id="friend-wrap" class="hidden"><label for="f-friend">Tên và SĐT bạn đi cùng <span style="font-weight:300">(để BTC giữ chỗ cho cả hai)</span></label>
-<input id="f-friend" name="friend" type="text" placeholder="Ví dụ: Thu Hà – 09xx xxx xxx"></div>
-<label for="f-q">Câu hỏi bạn muốn bác sĩ giải đáp <span style="font-weight:300">(không bắt buộc, giữ ẩn danh)</span></label>
-<textarea id="f-q" name="question" rows="3"></textarea>
+<div id="friend-wrap" class="hidden"><input id="f-friend" name="friend" type="text" placeholder="Tên và SĐT bạn đi cùng" aria-label="Tên và SĐT bạn đi cùng" style="margin-top:8px"></div>
+<details class="ask"><summary>Gửi trước câu hỏi cho bác sĩ <span class="hint">(ẩn danh)</span></summary><textarea id="f-q" name="question" rows="3" aria-label="Câu hỏi cho bác sĩ"></textarea></details>
 <div id="consent-wrap" class="hidden"><label class="check"><input id="f-consent" type="checkbox" name="consent"> Tôi đồng ý để kết quả quiz được tổng hợp ẩn danh, giúp bác sĩ chuẩn bị nội dung sát với khán giả hơn.</label></div>
 <p id="f-err" class="err hidden" role="alert"></p>
 <button type="submit" class="btn btn-block" id="f-submit" style="margin-top:18px">Gửi đăng ký</button>
-<p style="margin:12px 0 0;text-align:center;font-size:13px">Rủ thêm cô bạn thân, vì có nhau dễ nghe hơn.</p>
+<p style="margin:10px 0 0;text-align:center;font-size:12.5px;color:#8A5A72">BTC sẽ liên hệ qua Zalo để xác nhận chỗ ngồi của bạn.</p>
 </form>
 <div id="reg-done" class="hidden" aria-live="polite" style="text-align:center;margin-top:16px">
 <p class="serif" style="margin:0;font-weight:600;font-size:28px">BTC đã nhận đăng ký của bạn</p>
