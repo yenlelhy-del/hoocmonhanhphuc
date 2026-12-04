@@ -154,7 +154,16 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 .host-b ul{margin:0;padding:0;list-style:none;text-align:left}.host-b li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.55;margin-top:3px}.host-b li:first-child{margin-top:0}
 .host-b li:before{content:"";position:absolute;left:1px;top:9px;width:6px;height:6px;border-radius:50%;background:#D9638A}
 @media(min-width:900px){.doc-rev{grid-template-columns:1.1fr .9fr}.doc-rev .doc-photo{order:2}.doc-rev>div:last-child{order:1;justify-self:end;text-align:right}.doc-rev .host-b ul{display:inline-block}}
-.tklink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:500;color:#2E1A2F;text-decoration:none;border-bottom:1px solid rgba(46,26,47,.3);padding-bottom:1px}.tklink:hover{color:#B0446A;border-color:#B0446A}.tklink img{height:15px;width:auto}</style>
+.tklink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:500;color:#2E1A2F;text-decoration:none;border-bottom:1px solid rgba(46,26,47,.3);padding-bottom:1px}.tklink:hover{color:#B0446A;border-color:#B0446A}.tklink img{height:15px;width:auto}.fee{margin:18px 0 4px;padding:16px 18px;border-radius:18px;background:#FDF3F6;border:1px solid #F3D3DE}
+.fee-h{margin:0 0 6px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#9A7A3E;font-weight:500}
+.fee-r{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:10px 0;border-top:1px solid #F3D9E2;align-items:start}.fee-r:first-of-type{border-top:0}
+.fee-t{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;line-height:1.1;color:#D9638A}.fee-t.g{color:#2E1A2F;font-size:19px}.fee-t i{font-family:inherit;font-size:13px;font-weight:500;font-style:normal;color:#8A5A72}
+.fee-r b{display:block;font-size:14.5px;font-weight:500;line-height:1.35}.fee-r small{display:block;font-size:13px;line-height:1.5;color:#7A5A6B;margin-top:2px}
+.fee-n{margin:8px 0 0;font-size:12.5px;color:#8A5A72;font-style:italic}
+.opts{display:grid;gap:8px}.opt{display:flex!important;gap:10px;align-items:center;margin:0!important;padding:12px 14px;border:1px solid #E7C7D3;border-radius:14px;background:#fff;font-weight:400!important;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:#D9638A;flex-shrink:0}.opt span{color:#2E1A2F;flex:1;display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.opt em{font-style:normal;font-weight:500;color:#B0446A;white-space:nowrap}
+.opt:has(input:checked){border-color:#D9638A;background:#FDF3F6}
+@media(max-width:560px){.fee-r{grid-template-columns:1fr;gap:2px}.fee-t{font-size:20px}}</style>
 </head>
 <body>
 
@@ -270,7 +279,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 </div>
 </section>
 
-<div class="strip"><div class="wrap"><p>Dành cho phụ nữ 30–40, bận rộn và đã lâu chưa lắng nghe chính mình.</p></div></div>
+<div class="strip"><div class="wrap"><p>Dành cho phụ nữ 30–50, bận rộn và đã lâu chưa lắng nghe chính mình.</p></div></div>
 
 <!-- QUIZ + ĐĂNG KÝ -->
 <section class="pad-y">
@@ -311,6 +320,13 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <p id="seats" style="margin:4px 0 0;font-size:14px;font-weight:500;color:#B0446A">Giới hạn 100 chỗ</p>
 </div>
 </div>
+<div class="fee" id="phi-tham-du">
+<p class="fee-h">Phí tham dự</p>
+<div class="fee-r"><span class="fee-t">Miễn phí</span><div><b>Khách hàng của Phòng Hương Nguyễn – Manulife Việt Nam</b><small>Một lời cảm ơn dành cho chị em đã đồng hành cùng chúng mình.</small></div></div>
+<div class="fee-r"><span class="fee-t">Miễn phí</span><div><b>Đi cùng một cô bạn thân</b><small>Chưa là khách hàng? Rủ thêm một người bạn cùng đăng ký, cả hai cùng tham dự miễn phí.</small></div></div>
+<div class="fee-r"><span class="fee-t g">100.000đ<i>/người</i></span><div><b>Các trường hợp còn lại</b><small>Dành cho hậu cần và tiệc trà, đổi lại là một buổi sáng với những kiến thức giá trị để chủ động chăm sóc sức khoẻ và nội tiết ở tuổi 30–50.</small></div></div>
+<p class="fee-n">BTC sẽ liên hệ qua Zalo để xác nhận chỗ ngồi và hình thức tham dự của bạn.</p>
+</div>
 <form id="reg-form" novalidate style="margin-top:8px">
 <label for="f-name">Họ và tên</label>
 <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -322,6 +338,14 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <input id="f-year" name="birthYear" type="number" inputmode="numeric" min="1950" max="2010" placeholder="Ví dụ: 1990">
 <label for="f-ref">Người giới thiệu / Bạn biết chương trình từ ai?</label>
 <input id="f-ref" name="referrer" type="text" required placeholder="Ví dụ: chị Lan, nhóm Zalo công ty…">
+<label>Hình thức tham dự</label>
+<div class="opts" id="f-type">
+<label class="opt"><input type="radio" name="attend" value="Khách hàng Phòng Hương Nguyễn"><span>Tôi là khách hàng của Phòng Hương Nguyễn <em>Miễn phí</em></span></label>
+<label class="opt"><input type="radio" name="attend" value="Đi cùng bạn thân"><span>Tôi đi cùng một cô bạn thân <em>Miễn phí</em></span></label>
+<label class="opt"><input type="radio" name="attend" value="Tự đăng ký (100.000đ)"><span>Tôi tự đăng ký <em>100.000đ</em></span></label>
+</div>
+<div id="friend-wrap" class="hidden"><label for="f-friend">Tên và SĐT bạn đi cùng <span style="font-weight:300">(để BTC giữ chỗ cho cả hai)</span></label>
+<input id="f-friend" name="friend" type="text" placeholder="Ví dụ: Thu Hà – 09xx xxx xxx"></div>
 <label for="f-q">Câu hỏi bạn muốn bác sĩ giải đáp <span style="font-weight:300">(không bắt buộc, giữ ẩn danh)</span></label>
 <textarea id="f-q" name="question" rows="3"></textarea>
 <div id="consent-wrap" class="hidden"><label class="check"><input id="f-consent" type="checkbox" name="consent"> Tôi đồng ý để kết quả quiz được tổng hợp ẩn danh, giúp bác sĩ chuẩn bị nội dung sát với khán giả hơn.</label></div>
@@ -351,7 +375,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 
 <div class="mcta" id="mcta" aria-hidden="true">
 <p><b style="color:#FBEFF3">Hoocmon Hạnh Phúc</b><br>8:30 · 12/12/2026 · Toà MClass</p>
-<a href="#dang-ky" class="btn" tabindex="-1">Giữ chỗ</a>
+<a href="#dang-ky" class="btn" tabindex="-1">Đăng ký</a>
 </div>
 
 <script>
@@ -417,6 +441,7 @@ $("quiz-back").onclick = ()=>{ if(idx>0){idx--; showQ();} };
 document.querySelectorAll("[data-goquiz]").forEach(a=>a.addEventListener("click",()=>{ if(!result && $("quiz-q").classList.contains("hidden")){ idx=0; showQ(); } }));
 if (location.pathname.includes("kham-pha")) { idx=0; showQ(); setTimeout(()=>$("quiz").scrollIntoView(),50); }
 
+document.querySelectorAll('input[name="attend"]').forEach(r=>r.addEventListener("change",()=>$("friend-wrap").classList.toggle("hidden", r.value!=="Đi cùng bạn thân" || !r.checked)));
 $("reg-form").addEventListener("submit", async e=>{
   e.preventDefault();
   const err = $("f-err"); err.classList.add("hidden");
@@ -427,12 +452,14 @@ $("reg-form").addEventListener("submit", async e=>{
   const email = $("f-email").value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent="Email chưa đúng, bạn kiểm tra lại giúp mình nhé (để nhận xác nhận và lịch chương trình)."; err.classList.remove("hidden"); $("f-email").focus(); return; }
   if(!$("f-ref").value.trim()){ err.textContent="Bạn cho mình biết người giới thiệu hoặc bạn biết chương trình từ đâu nhé."; err.classList.remove("hidden"); $("f-ref").focus(); return; }
+  const attend = (document.querySelector('input[name="attend"]:checked')||{}).value||"";
+  if(!attend){ err.textContent="Bạn chọn giúp mình hình thức tham dự nhé."; err.classList.remove("hidden"); $("f-type").scrollIntoView({block:"center"}); return; }
   if(!CONFIG.endpoint){ err.textContent="Form chưa được kết nối. Ban tổ chức cần dán đường dẫn Google Apps Script vào CONFIG."; err.classList.remove("hidden"); return; }
   const consent = $("f-consent").checked;
   const data = new URLSearchParams({
     name, phone, birthYear: $("f-year").value, question: $("f-q").value.trim(), referrer: $("f-ref").value.trim(), source,
     email, quizScore: result ? result.score : "", quizLevel: result ? result.level : "", quizText: result ? result.text : "",
-    consent: consent ? "yes" : "no"
+    consent: consent ? "yes" : "no", attend, friend: $("f-friend").value.trim()
   });
   $("f-submit").disabled = true; $("f-submit").textContent = "Đang gửi…";
   try{

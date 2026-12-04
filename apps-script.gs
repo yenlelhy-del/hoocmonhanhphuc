@@ -4,7 +4,7 @@
 const SHEET_NAME = 'Dang ky';
 const HEADERS = ['Thời gian', 'Họ tên', 'SĐT (Zalo)', 'Năm sinh', 'Câu hỏi cho bác sĩ',
                  'Nguồn', 'Đồng ý tổng hợp quiz', 'Điểm quiz', 'Mức quiz', 'Người giới thiệu',
-                 'Email', 'Đã gửi email xác nhận'];
+                 'Email', 'Đã gửi email xác nhận', 'Hình thức tham dự', 'Bạn đi cùng'];
 
 const EVENT = {
   title: 'Hoocmon Hạnh Phúc · Workshop sức khoẻ nữ giới',
@@ -32,7 +32,7 @@ function doPost(e) {
       clean_(p.name), "'" + String(p.phone || '').slice(0, 20), clean_(p.birthYear), clean_(p.question),
       clean_(p.source), consent ? 'yes' : 'no',
       consent ? clean_(p.quizScore) : '', consent ? clean_(p.quizLevel) : '',
-      clean_(p.referrer), clean_(p.email), ''
+      clean_(p.referrer), clean_(p.email), '', clean_(p.attend), clean_(p.friend)
     ]);
     row = sheet.getLastRow();
   } finally {
@@ -149,7 +149,15 @@ function sendConfirmation_(email, p) {
     row('Địa điểm', EVENT.place + '<br><a href="' + maps + '" style="color:#B0446A;font-size:13px">Xem bản đồ</a>') +
     row('Diễn giả', EVENT.speaker) +
     row('Host', EVENT.host) +
+    (p.attend ? row('Hình thức', '<b>' + esc_(p.attend) + '</b>' + (p.friend ? '<br><span style="font-size:13px;color:#8A5A72">Bạn đi cùng: ' + esc_(p.friend) + '</span>' : '')) : '') +
     '</table></td></tr>' +
+    '<tr><td style="padding:18px 32px 0"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#FFFFFF;border:1px solid #F3D3DE;border-radius:16px"><tr><td style="padding:16px 18px;font-size:14px;line-height:1.6;color:#2E1A2F">' +
+    '<p style="margin:0 0 6px;font-size:11px;letter-spacing:2.5px;color:#9A7A3E">PHÍ THAM DỰ</p>' +
+    '<p style="margin:0"><b style="color:#D9638A">Miễn phí</b> cho khách hàng của Phòng Hương Nguyễn – Manulife Việt Nam.</p>' +
+    '<p style="margin:4px 0 0"><b style="color:#D9638A">Miễn phí</b> khi đi cùng một cô bạn thân: rủ thêm một người bạn cùng đăng ký, cả hai cùng tham dự miễn phí.</p>' +
+    '<p style="margin:4px 0 0"><b>100.000đ/người</b> cho các trường hợp còn lại, dành cho hậu cần và tiệc trà.</p>' +
+    '<p style="margin:8px 0 0;font-size:12.5px;color:#8A5A72"><i>BTC sẽ liên hệ qua Zalo để xác nhận chỗ ngồi và hình thức tham dự của bạn.</i></p>' +
+    '</td></tr></table></td></tr>' +
     '<tr><td align="center" style="padding:22px 32px 26px">' +
     '<a href="' + cal + '" style="display:inline-block;background:#F29CB5;color:#2E1A2F;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 28px;border-radius:999px">Lưu lịch vào Google Calendar</a>' +
     '<p style="margin:10px 0 0;font-size:12px;color:#8A5A72">Dùng iPhone hoặc Outlook? Mở tệp lịch (.ics) đính kèm.</p>' +
@@ -169,7 +177,8 @@ function sendConfirmation_(email, p) {
     'Chào ' + (String(p.name || '').trim() || 'bạn') + ',\n\n' +
     'Cảm ơn bạn đã quan tâm và đăng ký tham dự workshop Hoocmon Hạnh Phúc – Hiểu mình từ thuở 30.\n' +
     'Ban tổ chức đã nhận được thông tin đăng ký của bạn. Vì số lượng chỗ ngồi có hạn, BTC sẽ liên hệ với bạn qua Zalo hoặc điện thoại để xác nhận tham gia.\n\n' +
-    'Thời gian: ' + EVENT.when + '\nĐịa điểm: ' + EVENT.place + '\nDiễn giả: ' + EVENT.speaker + '\nHost: ' + EVENT.host + '\n\n' +
+    'Thời gian: ' + EVENT.when + '\nĐịa điểm: ' + EVENT.place + '\nDiễn giả: ' + EVENT.speaker + '\nHost: ' + EVENT.host + (p.attend ? '\nHình thức tham dự: ' + p.attend + (p.friend ? ' (bạn đi cùng: ' + p.friend + ')' : '') : '') + '\n\n' +
+    'Phí tham dự: Miễn phí cho khách hàng của Phòng Hương Nguyễn; miễn phí khi đi cùng một cô bạn thân; 100.000đ/người cho các trường hợp còn lại (hậu cần và tiệc trà).\n\n' +
     'Lưu lịch vào Google Calendar: ' + cal + '\n\n' +
     (p.quizLevel ? 'Chỉ số Hoocmon Hạnh Phúc của bạn: ' + p.quizLevel + '\n' + (p.quizText || '') + '\n\n' : '') +
     'Hẹn gặp bạn tại chương trình!';
