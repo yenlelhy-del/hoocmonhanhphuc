@@ -150,7 +150,11 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 .host ul{margin:10px 0 0;padding:0;list-style:none}.host li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.55;margin-top:4px;color:#5A3A57}
 .host li:before{content:"";position:absolute;left:1px;top:9px;width:6px;height:6px;border-radius:50%;background:#F29CB5}
 @media(max-width:560px){.host{width:calc(100% - 40px);flex-direction:column;align-items:center;text-align:center}.host ul{text-align:left}}
-.host .br{display:none}@media(max-width:560px){.host .br{display:inline}.host .dot{display:none}}</style>
+.host .br{display:none}@media(max-width:560px){.host .br{display:inline}.host .dot{display:none}}.doc-rev{margin-top:80px}
+.host-b ul{margin:0;padding:0;list-style:none;text-align:left}.host-b li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.55;margin-top:3px}.host-b li:first-child{margin-top:0}
+.host-b li:before{content:"";position:absolute;left:1px;top:9px;width:6px;height:6px;border-radius:50%;background:#D9638A}
+@media(min-width:900px){.doc-rev{grid-template-columns:1.1fr .9fr}.doc-rev .doc-photo{order:2}.doc-rev>div:last-child{order:1;justify-self:end;text-align:right}.doc-rev .host-b ul{display:inline-block}}
+</style>
 </head>
 <body>
 
@@ -255,13 +259,13 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <p class="badge"><b style="letter-spacing:1.5px;color:#B0446A">Dr4Women</b><br><i>Bác sĩ của phái nữ – Đồng hành mọi câu chuyện khó nói!</i><br><span style="font-size:13px">170K followers trên TikTok</span></p>
 </div>
 </div>
-<div class="wrap host">
-<img src="/assets/host-lan-huong.jpg" alt="Nguyễn Thị Lan Hương" width="96" height="96" loading="lazy">
+<div class="wrap doc doc-rev">
+<div class="doc-photo"><div class="halo" aria-hidden="true"></div><img src="/assets/host-lan-huong.jpg" alt="Nguyễn Thị Lan Hương" width="240" height="300" loading="lazy" style="object-position:50% 20%"></div>
 <div>
-<p class="eyebrow" style="color:#9A7A3E;margin:0">Host chương trình</p>
-<h3 class="serif">Nguyễn Thị Lan Hương</h3>
-<p class="ht">Trưởng phòng Kinh doanh cấp cao<span class="dot"> · </span><br class="br">Manulife Vietnam</p>
-<ul><li>18 năm tư vấn tài chính cá nhân (đầu tư và bảo hiểm)</li><li>7 năm đạt MDRT, thành viên CLB Bàn tròn Triệu đô</li><li>Top 3 toàn quốc tỷ lệ duy trì hợp đồng năm 2025</li></ul>
+<p class="eyebrow" style="color:#9A7A3E">Host chương trình</p>
+<h2 class="serif" style="margin:8px 0 6px;font-weight:600;font-size:clamp(32px,4vw,46px);line-height:1.1">Nguyễn Thị Lan Hương</h2>
+<p style="margin:0;font-size:15px;font-weight:400">Trưởng phòng Kinh doanh cấp cao<br>Manulife Vietnam</p>
+<div class="badge host-b"><ul><li>18 năm tư vấn tài chính cá nhân (đầu tư và bảo hiểm)</li><li>7 năm đạt MDRT, thành viên CLB Bàn tròn Triệu đô</li><li>Top 3 toàn quốc tỷ lệ duy trì hợp đồng năm 2025</li></ul></div>
 </div>
 </div>
 </section>
