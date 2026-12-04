@@ -171,7 +171,11 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 .aopt span{display:grid!important;grid-template-columns:1fr auto;align-items:baseline;column-gap:8px}
 .aopt b{font-weight:500;font-size:14px}.aopt em{grid-column:2;grid-row:1;font-size:13.5px}.aopt small{grid-column:1/-1;font-size:12px;color:#8A5A72;line-height:1.3}
 .ask{margin-top:12px}.ask summary{cursor:pointer;font-size:13.5px;font-weight:500;color:#B0446A;list-style:none}.ask summary::-webkit-details-marker{display:none}.ask summary:before{content:"+ "}.ask[open] summary:before{content:"– "}.ask textarea{margin-top:8px}
-.aopt input{margin-top:2px}.aopt{align-items:flex-start!important}</style>
+.aopt input{margin-top:2px}.aopt{align-items:flex-start!important}.hook{display:flex;gap:14px;align-items:center;margin-top:28px;padding:12px 18px 12px 12px;max-width:520px;border-radius:999px;background:rgba(247,168,192,.08);border:1px solid rgba(247,168,192,.25);color:#E3CBD6;text-decoration:none;font-size:14px;line-height:1.45;transition:background .2s}
+.hook:hover{background:rgba(247,168,192,.14)}.hook>img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #F7A8C0;flex-shrink:0}
+.hook b{color:#FBEFF3;font-weight:500}.hook small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12.5px;color:#F7A8C0}.hook .tki{height:14px;width:auto}
+@media(max-width:560px){.hook{border-radius:20px;font-size:13.5px}}
+</style>
 </head>
 <body>
 
@@ -196,6 +200,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <a href="#quiz" class="btn" data-goquiz>Khám phá chỉ số của bạn</a>
 <a href="#dang-ky" class="btn btn-ghost">Đăng ký ngay</a>
 </div>
+<a class="hook" href="#bac-si"><img src="/assets/bs-thanh-face.jpg" alt="TS.BS Phan Chí Thành" width="56" height="56"><span>Cơ hội nghe tư vấn trực tiếp từ <b>TS.BS&nbsp;Phan&nbsp;Chí&nbsp;Thành</b> về sức khoẻ nội tiết và tình dục nữ giới<small><img src="/assets/tiktok-icon-light.png" alt="" class="tki">Dr4Women · 170K followers TikTok</small></span></a>
 </div>
 <div class="hero-visual" aria-hidden="true">
 <svg class="kv" viewBox="0 0 390 470">
@@ -266,7 +271,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 </section>
 
 <!-- BÁC SĨ -->
-<section class="petal pad-y">
+<section class="petal pad-y" id="bac-si">
 <div class="wrap doc">
 <div class="doc-photo"><div class="halo" aria-hidden="true"></div><img src="/assets/bs-thanh.jpg" alt="TS.BS Phan Chí Thành" width="240" height="300" loading="lazy"></div>
 <div>
