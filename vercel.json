@@ -1,5 +1,5 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/kham-pha", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/kham-pha", "destination": "/" }],
   "headers": [{ "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }]
 }
