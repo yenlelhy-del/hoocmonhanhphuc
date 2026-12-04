@@ -363,7 +363,7 @@ function showResult(){
 $("quiz-start").onclick = ()=>{ idx=0; showQ(); };
 $("quiz-back").onclick = ()=>{ if(idx>0){idx--; showQ();} };
 document.querySelectorAll("[data-goquiz]").forEach(a=>a.addEventListener("click",()=>{ if(!result && $("quiz-q").classList.contains("hidden")){ idx=0; showQ(); } }));
-if (source === "kham-pha") { idx=0; showQ(); setTimeout(()=>$("quiz").scrollIntoView(),50); }
+if (location.pathname.includes("kham-pha")) { idx=0; showQ(); setTimeout(()=>$("quiz").scrollIntoView(),50); }
 
 $("reg-form").addEventListener("submit", async e=>{
   e.preventDefault();
