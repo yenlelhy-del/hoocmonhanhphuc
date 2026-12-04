@@ -12,14 +12,14 @@ function doPost(e) {
     if (!sheet) {
       sheet = ss.insertSheet(SHEET_NAME);
       sheet.appendRow(['Thời gian', 'Họ tên', 'SĐT (Zalo)', 'Năm sinh', 'Câu hỏi cho bác sĩ',
-                       'Nguồn', 'Đồng ý tổng hợp quiz', 'Điểm quiz', 'Mức quiz']);
+                       'Nguồn', 'Đồng ý tổng hợp quiz', 'Điểm quiz', 'Mức quiz', 'Người giới thiệu']);
       sheet.setFrozenRows(1);
     }
     const p = e.parameter || {};
     const clean = v => String(v || '').slice(0, 1000).replace(/^[=+\-@]/, "'$&");
     sheet.appendRow([
-      new Date(), clean(p.name), "'" + clean(p.phone), clean(p.birthYear), clean(p.question),
-      clean(p.source), clean(p.consent), clean(p.quizScore), clean(p.quizLevel)
+      Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'), clean(p.name), "'" + clean(p.phone), clean(p.birthYear), clean(p.question),
+      clean(p.source), clean(p.consent), clean(p.quizScore), clean(p.quizLevel), clean(p.referrer)
     ]);
     return ContentService.createTextOutput(JSON.stringify({ ok: true }))
       .setMimeType(ContentService.MimeType.JSON);
