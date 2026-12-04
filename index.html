@@ -100,7 +100,23 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 @keyframes moonfloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(8deg)}}
 .moonglow{animation:moonglow 6s ease-in-out infinite}
 @keyframes moonglow{0%,100%{fill:#E9B8C4;opacity:.7}50%{fill:#F7A8C0;opacity:1}}
-@media (prefers-reduced-motion:reduce){.moonph,.moonfloat,.moonglow{animation:none;opacity:1}html{scroll-behavior:auto}}
+.kv .moon{transform-box:view-box;transform-origin:200px 235px;animation:moonbob 7s ease-in-out infinite}
+@keyframes moonbob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(-4deg)}}
+.kv .ring{transform-box:view-box;transform-origin:200px 235px;animation:spin 40s linear infinite}
+.kv .ring2{transform-box:view-box;transform-origin:200px 235px;animation:spin 90s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kv .ripple{transform-box:view-box;transform-origin:200px 235px;opacity:0;animation:ripple 6s ease-out infinite}
+.kv .ripple.r2{animation-delay:3s}
+@keyframes ripple{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+.kv .leaves{transform-box:view-box;transform-origin:112px 352px;animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+.kv .tw{transform-box:fill-box;transform-origin:center;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
+.kv .petal{transform-box:fill-box;transform-origin:center;opacity:0;animation:petal 10s ease-in-out infinite}
+@keyframes petal{0%{opacity:0;transform:translate(0,0) rotate(0deg)}15%{opacity:.9}80%{opacity:.6}100%{opacity:0;transform:translate(40px,-230px) rotate(220deg)}}
+.kv .arc{animation:arc 4s ease-in-out infinite}
+@keyframes arc{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.moonph,.moonfloat,.moonglow,.kv *{animation:none!important}.kv .ripple,.kv .petal{opacity:0}.moonph{opacity:1}html{scroll-behavior:auto}}
 .pad-y{padding-top:56px;padding-bottom:56px}
 /* tablet / desktop */
 @media (min-width:640px){
@@ -150,18 +166,29 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 </div>
 <div class="hero-visual" aria-hidden="true">
 <svg class="kv" viewBox="0 0 390 470">
-<circle cx="200" cy="235" r="170" fill="none" stroke="#D8B57A" stroke-width="1"/>
+<circle class="ripple" cx="200" cy="235" r="128" fill="none" stroke="#F7A8C0" stroke-width="1.2"/>
+<circle class="ripple r2" cx="200" cy="235" r="128" fill="none" stroke="#F7A8C0" stroke-width="1.2"/>
+<circle class="ring" cx="200" cy="235" r="170" fill="none" stroke="#D8B57A" stroke-width="1.2" stroke-dasharray="820 248" stroke-linecap="round"/>
+<circle class="ring2" cx="200" cy="235" r="186" fill="none" stroke="#D8B57A" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 10"/>
+<g class="moon">
 <circle class="moonglow" cx="200" cy="235" r="128" fill="#E9B8C4"/>
 <circle cx="250" cy="205" r="118" fill="#2E1A2F"/>
-<g fill="#D8B57A">
+</g>
+<g class="leaves" fill="#D8B57A">
 <ellipse cx="0" cy="0" rx="9" ry="22" transform="translate(96 335) rotate(-30)"/>
 <ellipse cx="0" cy="0" rx="9" ry="22" transform="translate(120 357) rotate(20)"/>
 <ellipse cx="0" cy="0" rx="9" ry="22" transform="translate(92 367) rotate(70)"/>
 </g>
 <g fill="#FBEFF3">
-<circle cx="320" cy="95" r="2"/><circle cx="350" cy="155" r="1.5"/><circle cx="60" cy="115" r="2"/><circle cx="300" cy="365" r="1.5"/><circle cx="40" cy="255" r="1.5"/><circle cx="340" cy="295" r="2"/>
+<circle class="tw" cx="320" cy="95" r="2.2" style="animation-delay:0s"/><circle class="tw" cx="350" cy="155" r="1.6" style="animation-delay:.9s"/><circle class="tw" cx="60" cy="115" r="2.2" style="animation-delay:1.7s"/><circle class="tw" cx="300" cy="365" r="1.6" style="animation-delay:.4s"/><circle class="tw" cx="40" cy="255" r="1.6" style="animation-delay:2.3s"/><circle class="tw" cx="340" cy="295" r="2.2" style="animation-delay:1.2s"/><circle class="tw" cx="150" cy="40" r="1.4" style="animation-delay:2.8s"/><circle class="tw" cx="372" cy="60" r="1.4" style="animation-delay:.2s"/>
 </g>
-<path d="M150 415 C 190 385, 230 385, 270 415" fill="none" stroke="#E9B8C4" stroke-width="1"/>
+<g fill="#F7A8C0">
+<ellipse class="petal" cx="150" cy="380" rx="4" ry="9" style="animation-delay:0s"/>
+<ellipse class="petal" cx="250" cy="400" rx="3" ry="7" style="animation-delay:2.5s"/>
+<ellipse class="petal" cx="300" cy="330" rx="3.5" ry="8" style="animation-delay:5s"/>
+<ellipse class="petal" cx="90" cy="300" rx="3" ry="7" style="animation-delay:7s"/>
+</g>
+<path class="arc" d="M150 415 C 190 385, 230 385, 270 415" fill="none" stroke="#E9B8C4" stroke-width="1"/>
 </svg>
 <div class="phases">
 <svg class="moonph" width="18" height="18" viewBox="0 0 18 18" style="animation-delay:0s"><circle cx="9" cy="9" r="7" fill="none" stroke="#E9B8C4"/></svg>
