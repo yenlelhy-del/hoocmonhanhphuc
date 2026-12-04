@@ -300,8 +300,8 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="ban@email.com">
 <label for="f-year">Năm sinh</label>
 <input id="f-year" name="birthYear" type="number" inputmode="numeric" min="1950" max="2010" placeholder="Ví dụ: 1990">
-<label for="f-ref">Người giới thiệu / Bạn biết chương trình từ ai? <span style="font-weight:300">(không bắt buộc)</span></label>
-<input id="f-ref" name="referrer" type="text" placeholder="Ví dụ: chị Lan, nhóm Zalo công ty…">
+<label for="f-ref">Người giới thiệu / Bạn biết chương trình từ ai?</label>
+<input id="f-ref" name="referrer" type="text" required placeholder="Ví dụ: chị Lan, nhóm Zalo công ty…">
 <label for="f-q">Câu hỏi bạn muốn bác sĩ giải đáp <span style="font-weight:300">(không bắt buộc, giữ ẩn danh)</span></label>
 <textarea id="f-q" name="question" rows="3"></textarea>
 <div id="consent-wrap" class="hidden"><label class="check"><input id="f-consent" type="checkbox" name="consent"> Tôi đồng ý để kết quả quiz được tổng hợp ẩn danh, giúp bác sĩ chuẩn bị nội dung sát với khán giả hơn.</label></div>
@@ -406,6 +406,7 @@ $("reg-form").addEventListener("submit", async e=>{
   if(!/^(0|\+84)\d{9}$/.test(phone)){ err.textContent="Số điện thoại chưa đúng, bạn kiểm tra lại giúp mình nhé."; err.classList.remove("hidden"); $("f-phone").focus(); return; }
   const email = $("f-email").value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent="Email chưa đúng, bạn kiểm tra lại giúp mình nhé (để nhận xác nhận và lịch chương trình)."; err.classList.remove("hidden"); $("f-email").focus(); return; }
+  if(!$("f-ref").value.trim()){ err.textContent="Bạn cho mình biết người giới thiệu hoặc bạn biết chương trình từ đâu nhé."; err.classList.remove("hidden"); $("f-ref").focus(); return; }
   if(!CONFIG.endpoint){ err.textContent="Form chưa được kết nối. Ban tổ chức cần dán đường dẫn Google Apps Script vào CONFIG."; err.classList.remove("hidden"); return; }
   const consent = $("f-consent").checked;
   const data = new URLSearchParams({
