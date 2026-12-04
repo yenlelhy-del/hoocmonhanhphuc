@@ -8,10 +8,10 @@ const HEADERS = ['Thời gian', 'Họ tên', 'SĐT (Zalo)', 'Năm sinh', 'Câu h
 
 const EVENT = {
   title: 'Hoocmon Hạnh Phúc · Workshop sức khoẻ nữ giới',
-  when: '14:00 – 17:00, Thứ Bảy 12/12/2026',
-  startUtc: '20261212T070000Z',   // 14:00 giờ Việt Nam
-  endUtc: '20261212T100000Z',     // 17:00 giờ Việt Nam
-  place: 'Phòng Event 4, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội',
+  when: '8:30 – 11:00, Thứ Bảy 12/12/2026',
+  startUtc: '20261212T013000Z',   // 8:30 giờ Việt Nam
+  endUtc: '20261212T040000Z',     // 11:00 giờ Việt Nam
+  place: 'Phòng Event 1-2, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội',
   speaker: 'TS.BS Phan Chí Thành – Trưởng khoa Nam học và Y học giới tính, Bệnh viện Phụ sản Trung ương',
   organizer: 'Phòng Hương Nguyễn HN26 – Manulife Việt Nam',
   site: 'https://hoocmonhanhphuc.vercel.app',
@@ -139,7 +139,7 @@ function sendConfirmation_(email, p) {
     '</td></tr>' +
     '<tr><td style="padding:28px 32px 8px;color:#2E1A2F">' +
     '<p style="margin:0 0 10px;font-size:17px">Chào ' + name + ',</p>' +
-    '<p style="margin:0;font-size:15px;line-height:1.65">Cảm ơn bạn đã dành một buổi chiều cho chính mình. Chỗ của bạn tại workshop đã được giữ. Dưới đây là thông tin chương trình:</p>' +
+    '<p style="margin:0;font-size:15px;line-height:1.65">Cảm ơn bạn đã dành một buổi sáng cho chính mình. Chỗ của bạn tại workshop đã được giữ. Dưới đây là thông tin chương trình:</p>' +
     '</td></tr>' +
     '<tr><td style="padding:12px 32px 4px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0">' +
     row('Thời gian', '<b>' + EVENT.when + '</b>') +
@@ -170,7 +170,7 @@ function sendConfirmation_(email, p) {
 
   MailApp.sendEmail({
     to: email,
-    subject: 'Xác nhận đăng ký · Hoocmon Hạnh Phúc · 14:00 Thứ Bảy 12/12/2026',
+    subject: 'Xác nhận đăng ký · Hoocmon Hạnh Phúc · 8:30–11:00 Thứ Bảy 12/12/2026',
     name: 'Hoocmon Hạnh Phúc',
     body: plain,
     htmlBody: html,

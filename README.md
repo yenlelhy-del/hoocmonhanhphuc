@@ -1,6 +1,6 @@
 # Hoocmon Hạnh Phúc – Landing page
 
-Workshop sức khoẻ nữ giới cùng TS.BS Phan Chí Thành, 14:00 Thứ Bảy 12/12/2026.
+Workshop sức khoẻ nữ giới cùng TS.BS Phan Chí Thành, 8:30–11:00 Thứ Bảy 12/12/2026.
 
 - `index.html`: toàn bộ trang (thiết kế Trăng hồng, quiz 10 câu, form đăng ký)
 - `assets/`: ảnh bác sĩ và ảnh chia sẻ (og.jpg)
