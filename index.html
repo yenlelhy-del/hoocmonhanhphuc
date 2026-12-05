@@ -223,7 +223,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 .ph-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 22px;border-radius:999px;border:1px solid #F7A8C0;color:#F7A8C0;font-weight:500;font-size:15px;text-decoration:none;transition:background .2s,color .2s}
 .ph-btn:hover{background:#F7A8C0;color:#2E1A2F}.ph-btn span{display:inline-block;animation:phArr 1.6s ease-in-out infinite}
 @keyframes phArr{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
-.tphases .ph-q{font-size:18px;white-space:nowrap}.tphases .ph-cta{max-width:none;white-space:nowrap;font-size:14px;margin-top:6px}</style>
+.tphases .ph-q{font-size:18px;white-space:nowrap}.tphases .ph-cta{max-width:none;white-space:nowrap;font-size:14px;margin-top:6px}.fr2{margin-top:10px;padding:10px 12px 12px;border-radius:12px;background:#FDF3F6;border:1px dashed #E7C7D3}.fr-h{margin:0;font-size:12px;letter-spacing:1px;color:#B0446A;font-weight:500}.fr2 label{margin-top:8px!important}</style>
 </head>
 <body>
 
@@ -416,7 +416,10 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <label class="aopt"><input type="radio" name="attend" value="Đi cùng bạn thân"><span><b>Đi cùng một cô bạn thân</b><em>Miễn phí</em><small>Cả hai cùng miễn phí</small></span></label>
 <label class="aopt"><input type="radio" name="attend" value="Tự đăng ký (100.000đ)"><span><b>Tự đăng ký</b><em>100.000đ</em><small>Hậu cần &amp; tiệc trà</small></span></label>
 </div>
-<div id="friend-wrap" class="hidden"><input id="f-friend" name="friend" type="text" placeholder="Tên và SĐT bạn đi cùng" aria-label="Tên và SĐT bạn đi cùng" style="margin-top:8px"></div>
+<div id="friend-wrap" class="hidden fr2"><p class="fr-h">Thông tin bạn đi cùng</p><div class="fg2">
+<div><label for="f-fname">Tên bạn</label><input id="f-fname" type="text" autocomplete="off" placeholder="Ví dụ: Thu Hà"></div>
+<div><label for="f-fphone">SĐT (Zalo) của bạn</label><input id="f-fphone" type="tel" inputmode="numeric" autocomplete="off" placeholder="09xx xxx xxx"></div>
+</div></div>
 <details class="ask"><summary>Gửi trước câu hỏi cho bác sĩ <span class="hint">(ẩn danh)</span></summary><textarea id="f-q" name="question" rows="3" aria-label="Câu hỏi cho bác sĩ"></textarea></details>
 <div id="consent-wrap" class="hidden"><label class="check"><input id="f-consent" type="checkbox" name="consent"> Tôi đồng ý để kết quả quiz được tổng hợp ẩn danh, giúp bác sĩ chuẩn bị nội dung sát với khán giả hơn.</label></div>
 <p id="f-err" class="err hidden" role="alert"></p>
@@ -524,12 +527,19 @@ $("reg-form").addEventListener("submit", async e=>{
   if(!$("f-ref").value.trim()){ err.textContent="Bạn cho mình biết người giới thiệu hoặc bạn biết chương trình từ đâu nhé."; err.classList.remove("hidden"); $("f-ref").focus(); return; }
   const attend = (document.querySelector('input[name="attend"]:checked')||{}).value||"";
   if(!attend){ err.textContent="Bạn chọn giúp mình hình thức tham dự nhé."; err.classList.remove("hidden"); $("f-type").scrollIntoView({block:"center"}); return; }
+  let friend = "";
+  if(attend==="Đi cùng bạn thân"){
+    const fn=$("f-fname").value.trim(), fp=$("f-fphone").value.replace(/[\s.\-]/g,"");
+    if(!fn){ err.textContent="Bạn cho mình xin tên của cô bạn đi cùng nhé."; err.classList.remove("hidden"); $("f-fname").focus(); return; }
+    if(!/^(0|\+84)\d{9}$/.test(fp)){ err.textContent="Số điện thoại của bạn đi cùng chưa đúng, bạn kiểm tra lại giúp mình nhé."; err.classList.remove("hidden"); $("f-fphone").focus(); return; }
+    friend = fn + " – " + fp;
+  }
   if(!CONFIG.endpoint){ err.textContent="Form chưa được kết nối. Ban tổ chức cần dán đường dẫn Google Apps Script vào CONFIG."; err.classList.remove("hidden"); return; }
   const consent = $("f-consent").checked;
   const data = new URLSearchParams({
     name, phone, birthYear: $("f-year").value, question: $("f-q").value.trim(), referrer: $("f-ref").value.trim(), source,
     email, quizScore: result ? result.score : "", quizLevel: result ? result.level : "", quizText: result ? result.text : "",
-    consent: consent ? "yes" : "no", attend, friend: $("f-friend").value.trim()
+    consent: consent ? "yes" : "no", attend, friend
   });
   $("f-submit").disabled = true; $("f-submit").textContent = "Đang gửi…";
   try{
