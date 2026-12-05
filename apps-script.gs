@@ -50,7 +50,11 @@ function doPost(e) {
     }
   }
   sheet.getRange(row, 12).setValue(sent);
-  try { notifyTelegram_(p, row - 1, sent); } catch (err) { console.error('Telegram: ' + err); }
+  try {
+    const n = row - 1;
+    const friends = n > 0 ? sheet.getRange(2, 14, n, 1).getValues().filter(function (r) { return String(r[0]).trim(); }).length : 0;
+    notifyTelegram_(p, n, sent, n + friends);
+  } catch (err) { console.error('Telegram: ' + err); }
 
   return ContentService.createTextOutput(JSON.stringify({ ok: true, email: sent }))
     .setMimeType(ContentService.MimeType.JSON);
@@ -219,13 +223,14 @@ function h_(v) {
   return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function notifyTelegram_(p, total, sent) {
+function notifyTelegram_(p, total, sent, people) {
   const props = PropertiesService.getScriptProperties();
   const chatId = props.getProperty('TELEGRAM_CHAT_ID');
   if (!props.getProperty('TELEGRAM_TOKEN') || !chatId) return;
   const phone = String(p.phone || '').replace(/\D/g, '');
   const lines = [
     '🌙 <b>Đăng ký mới · Hoocmon Hạnh Phúc</b>  #' + total,
+    people ? '📈 Tổng: <b>' + total + '</b> lượt đăng ký · <b>' + people + '</b> khách (gồm bạn đi cùng)' : null,
     '',
     '👤 <b>' + h_(p.name) + '</b>' + (p.birthYear ? ' · ' + h_(p.birthYear) : ''),
     '📞 ' + h_(p.phone) + (phone ? '  ·  <a href="https://zalo.me/' + phone + '">Nhắn Zalo</a>' : ''),
