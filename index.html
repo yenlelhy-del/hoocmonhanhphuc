@@ -219,6 +219,10 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 @keyframes hkTw2{0%,100%{opacity:.3}50%{opacity:1}}
 @keyframes phDash{to{stroke-dashoffset:-200}}
 @media (prefers-reduced-motion:reduce){.tm,.tm-glow,.ph-stars circle,.ph-arc{animation:none!important;opacity:1}}
+.ph-cta{margin:14px auto 0;max-width:380px;font-size:15px;line-height:1.55;color:#E3CBD6}
+.ph-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 22px;border-radius:999px;border:1px solid #F7A8C0;color:#F7A8C0;font-weight:500;font-size:15px;text-decoration:none;transition:background .2s,color .2s}
+.ph-btn:hover{background:#F7A8C0;color:#2E1A2F}.ph-btn span{display:inline-block;animation:phArr 1.6s ease-in-out infinite}
+@keyframes phArr{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 </style>
 </head>
 <body>
@@ -385,6 +389,8 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <g class="tm tm4" transform="translate(430 150)"><circle r="26" fill="url(#pg)"/><circle class="tm-glow" r="26" fill="none" stroke="#F7A8C0" stroke-width="2"/></g>
 </svg>
 <p class="ph-q">"Như vầng trăng có nhiều pha,<br>cơ thể phụ nữ cũng có nhiều mùa."</p>
+<p class="ph-cta">Hãy lắng nghe cơ thể mình, để mùa nào cũng là mùa đẹp nhất.</p>
+<a href="#dang-ky" class="ph-btn">Đăng ký tham dự <span>→</span></a>
 </div>
 </div>
 
