@@ -50,6 +50,7 @@ function doPost(e) {
     }
   }
   sheet.getRange(row, 12).setValue(sent);
+  try { notifyTelegram_(p, row - 1, sent); } catch (err) { console.error('Telegram: ' + err); }
 
   return ContentService.createTextOutput(JSON.stringify({ ok: true, email: sent }))
     .setMimeType(ContentService.MimeType.JSON);
@@ -197,4 +198,65 @@ function sendConfirmation_(email, p) {
 function authorizeMail() {
   MailApp.getRemainingDailyQuota();
   getSheet_();
+}
+
+
+// ===== Thông báo Telegram khi có đăng ký mới =====
+// Cần 2 Script properties (Project Settings > Script properties):
+//   TELEGRAM_TOKEN   : token bot lấy từ @BotFather
+//   TELEGRAM_CHAT_ID : ID nhóm/người nhận (chạy getTelegramChatId để lấy)
+function tg_(method, payload) {
+  const token = PropertiesService.getScriptProperties().getProperty('TELEGRAM_TOKEN');
+  if (!token) throw new Error('Chưa có TELEGRAM_TOKEN');
+  const res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/' + method, {
+    method: 'post', contentType: 'application/json',
+    payload: JSON.stringify(payload || {}), muteHttpExceptions: true
+  });
+  return JSON.parse(res.getContentText());
+}
+
+function h_(v) {
+  return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function notifyTelegram_(p, total, sent) {
+  const props = PropertiesService.getScriptProperties();
+  const chatId = props.getProperty('TELEGRAM_CHAT_ID');
+  if (!props.getProperty('TELEGRAM_TOKEN') || !chatId) return;
+  const phone = String(p.phone || '').replace(/\D/g, '');
+  const lines = [
+    '🌙 <b>Đăng ký mới · Hoocmon Hạnh Phúc</b>  #' + total,
+    '',
+    '👤 <b>' + h_(p.name) + '</b>' + (p.birthYear ? ' · ' + h_(p.birthYear) : ''),
+    '📞 ' + h_(p.phone) + (phone ? '  ·  <a href="https://zalo.me/' + phone + '">Nhắn Zalo</a>' : ''),
+    p.email ? '✉️ ' + h_(p.email) : null,
+    p.attend ? '🎟 ' + h_(p.attend) : null,
+    p.friend ? '👭 Bạn đi cùng: ' + h_(p.friend) : null,
+    p.referrer ? '🤝 Giới thiệu: ' + h_(p.referrer) : null,
+    p.source ? '🔗 Nguồn: ' + h_(p.source) : null,
+    (p.consent === 'yes' && p.quizLevel) ? '🌗 Quiz: ' + h_(p.quizLevel) + (p.quizScore ? ' (' + h_(p.quizScore) + ' điểm)' : '') : null,
+    p.question ? '💬 Câu hỏi: <i>' + h_(String(p.question).slice(0, 300)) + '</i>' : null,
+    '',
+    '📧 Email xác nhận: ' + h_(sent)
+  ].filter(function (l) { return l !== null; });
+  tg_('sendMessage', { chat_id: chatId, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true });
+}
+
+// Chạy hàm này 1 lần sau khi đã nhắn cho bot (hoặc thêm bot vào nhóm và nhắn 1 tin trong nhóm).
+// Xem kết quả trong Execution log để lấy chat ID.
+function getTelegramChatId() {
+  const r = tg_('getUpdates', {});
+  const seen = {};
+  (r.result || []).forEach(function (u) {
+    const c = (u.message || u.my_chat_member || u.channel_post || {}).chat;
+    if (c && !seen[c.id]) { seen[c.id] = 1; console.log('chat_id = ' + c.id + '  ·  ' + (c.title || ((c.first_name || '') + ' ' + (c.last_name || ''))) + '  (' + c.type + ')'); }
+  });
+  if (!Object.keys(seen).length) console.log('Chưa thấy tin nhắn nào. Hãy nhắn cho bot 1 tin rồi chạy lại.');
+}
+
+// Gửi thử 1 thông báo mẫu.
+function testTelegram() {
+  notifyTelegram_({ name: 'Khách thử nghiệm', phone: '0900000000', email: 'test@example.com', birthYear: '1990',
+    attend: 'Đi cùng bạn thân', friend: 'Thu Hà', referrer: 'Yến Lê', source: 'test' }, 0, 'đã gửi');
+  console.log('Đã gửi thử. Kiểm tra Telegram.');
 }
