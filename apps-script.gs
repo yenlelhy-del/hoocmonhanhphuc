@@ -4,7 +4,7 @@
 const SHEET_NAME = 'Dang ky';
 const HEADERS = ['Thời gian', 'Họ tên', 'SĐT (Zalo)', 'Năm sinh', 'Câu hỏi cho bác sĩ',
                  'Nguồn', 'Đồng ý tổng hợp quiz', 'Điểm quiz', 'Mức quiz', 'Người giới thiệu',
-                 'Email', 'Đã gửi email xác nhận', 'Hình thức tham dự', 'Bạn đi cùng'];
+                 'Email', 'Đã gửi email xác nhận', 'Hình thức tham dự', 'Bạn đi cùng', 'Đã xác nhận'];
 
 const EVENT = {
   title: 'Hoocmon Hạnh Phúc · Workshop sức khoẻ nữ giới',
@@ -244,7 +244,9 @@ function notifyTelegram_(p, total, sent, people) {
     '',
     '📧 Email xác nhận: ' + h_(sent)
   ].filter(function (l) { return l !== null; });
-  tg_('sendMessage', { chat_id: chatId, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true });
+  const msg = { chat_id: chatId, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true };
+  if (phone) msg.reply_markup = { inline_keyboard: [[{ text: '✅ Đã gọi xác nhận', callback_data: 'cf:' + phone }]] };
+  tg_('sendMessage', msg);
 }
 
 // Chạy hàm này 1 lần sau khi đã nhắn cho bot (hoặc thêm bot vào nhóm và nhắn 1 tin trong nhóm).
@@ -271,4 +273,164 @@ function testTelegram() {
 function getTelegramBotInfo() {
   const r = tg_('getMe', {});
   console.log(r.ok ? ('Bot: @' + r.result.username + '  ·  Mở: https://t.me/' + r.result.username) : JSON.stringify(r));
+}
+
+
+// ===================================================================
+// TELEGRAM NÂNG CAO: báo cáo 21h, nhắc việc 9h, xếp hạng, nút xác nhận, lệnh tra nhanh
+// Chạy setupTelegramFeatures() 1 lần trong editor để bật (Google sẽ hỏi quyền tạo trigger).
+// ===================================================================
+const TARGET_REG = 150;
+const COL_CONFIRM = 15;
+const EVENT_DAY = new Date(2026, 11, 12);
+
+function setupTelegramFeatures() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (['dailyReport', 'morningReminder', 'pollTelegram'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('dailyReport').timeBased().atHour(21).everyDays(1).inTimezone('Asia/Ho_Chi_Minh').create();
+  ScriptApp.newTrigger('morningReminder').timeBased().atHour(9).everyDays(1).inTimezone('Asia/Ho_Chi_Minh').create();
+  ScriptApp.newTrigger('pollTelegram').timeBased().everyMinutes(1).create();
+  getSheet_();
+  tg_('setMyCommands', { commands: [
+    { command: 'thongke', description: 'Số liệu đăng ký hiện tại' },
+    { command: 'bxh', description: 'Bảng xếp hạng người mời' },
+    { command: 'chuaxacnhan', description: 'Danh sách khách chưa gọi xác nhận' }
+  ] });
+  console.log('Đã bật: báo cáo 21h, nhắc việc 9h, nút xác nhận và lệnh /thongke /bxh /chuaxacnhan.');
+}
+
+function rows_() {
+  const sh = getSheet_();
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, COL_CONFIRM).getValues().map(function (r, i) {
+    return { row: i + 2, time: r[0], name: String(r[1]), phone: String(r[2]).replace(/^'/, ''), source: String(r[5]),
+      referrer: String(r[9]), attend: String(r[12]), friend: String(r[13]).trim(), confirmed: String(r[14]).trim() };
+  });
+}
+
+function normName_(s) {
+  s = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+  s = s.replace(/^(fb|facebook|zalo)\s+/, '').replace(/^(ban cua|chi|em|anh|co|ms\.?|mrs\.?|mr\.?|ban)\s+/, '').replace(/[^a-z0-9 ]/g, '').trim();
+  return s;
+}
+
+function stats_() {
+  const R = rows_();
+  const people = R.length + R.filter(function (r) { return r.friend; }).length;
+  const byAttend = {}, byRef = {}, labels = {};
+  R.forEach(function (r) {
+    const a = r.attend || 'Chưa chọn';
+    byAttend[a] = (byAttend[a] || 0) + 1 + (r.friend ? 1 : 0);
+    const key = normName_(r.referrer) || normName_(r.source) || 'khong ro';
+    byRef[key] = (byRef[key] || 0) + 1 + (r.friend ? 1 : 0);
+    if (!labels[key]) labels[key] = (r.referrer || r.source || 'Không rõ').trim();
+  });
+  const rank = Object.keys(byRef).map(function (k) { return [labels[k], byRef[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+  const unconf = R.filter(function (r) { return !r.confirmed; });
+  const today = new Date(Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy/MM/dd'));
+  const days = Math.round((EVENT_DAY - today) / 86400000);
+  return { R: R, reg: R.length, people: people, byAttend: byAttend, rank: rank, unconf: unconf, days: days };
+}
+
+function statsText_(st, title) {
+  const out = [title, ''];
+  out.push('📝 Lượt đăng ký: <b>' + st.reg + '</b>/' + TARGET_REG + (st.reg < TARGET_REG ? ' · còn thiếu <b>' + (TARGET_REG - st.reg) + '</b>' : ' · ĐÃ ĐẠT MỤC TIÊU 🎉'));
+  out.push('👥 Tổng khách (gồm bạn đi cùng): <b>' + st.people + '</b>');
+  out.push('☎️ Chưa gọi xác nhận: <b>' + st.unconf.length + '</b>');
+  if (st.days > 0) out.push('⏳ Còn <b>' + st.days + '</b> ngày đến sự kiện');
+  else if (st.days === 0) out.push('🌙 Hôm nay là ngày sự kiện!');
+  out.push('', '<b>Theo hình thức tham dự</b>');
+  Object.keys(st.byAttend).sort(function (a, b) { return st.byAttend[b] - st.byAttend[a]; })
+    .forEach(function (k) { out.push('• ' + h_(k) + ': ' + st.byAttend[k]); });
+  return out;
+}
+
+function rankText_(st, top) {
+  const medals = ['🥇', '🥈', '🥉'];
+  const out = ['<b>🏆 Bảng xếp hạng người mời</b> (tính cả bạn đi cùng)'];
+  st.rank.slice(0, top || 10).forEach(function (r, i) { out.push((medals[i] || (i + 1) + '.') + ' ' + h_(r[0]) + ': <b>' + r[1] + '</b>'); });
+  if (!st.rank.length) out.push('Chưa có dữ liệu.');
+  return out;
+}
+
+function unconfText_(st, max) {
+  max = max || 15;
+  const out = ['<b>☎️ Khách chưa gọi xác nhận (' + st.unconf.length + ')</b>'];
+  st.unconf.slice(0, max).forEach(function (r) {
+    const ph = r.phone.replace(/\D/g, '');
+    out.push('• ' + h_(r.name) + ' · <a href="https://zalo.me/' + ph + '">' + h_(r.phone) + '</a>' + (r.friend ? ' (+1)' : ''));
+  });
+  if (st.unconf.length > max) out.push('… và ' + (st.unconf.length - max) + ' khách nữa trong Sheet.');
+  if (!st.unconf.length) out.push('Tất cả đã được xác nhận 👏');
+  return out;
+}
+
+function send_(lines, chatId) {
+  chatId = chatId || PropertiesService.getScriptProperties().getProperty('TELEGRAM_CHAT_ID');
+  if (!chatId) return;
+  tg_('sendMessage', { chat_id: chatId, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true });
+}
+
+function dailyReport() {
+  const st = stats_();
+  if (st.days < -1) return;
+  send_(statsText_(st, '📊 <b>Báo cáo cuối ngày · Hoocmon Hạnh Phúc</b>').concat([''], rankText_(st, 5)));
+}
+
+function morningReminder() {
+  const st = stats_();
+  if (st.days < 0) return;
+  const head = st.days > 0 ? '⏰ <b>Chào buổi sáng! Còn ' + st.days + ' ngày đến Hoocmon Hạnh Phúc</b>' : '🌙 <b>Hôm nay là ngày sự kiện!</b> 8:30 tại Toà MClass';
+  send_([head, '📝 ' + st.reg + '/' + TARGET_REG + ' lượt đăng ký · 👥 ' + st.people + ' khách', ''].concat(unconfText_(st, 15)));
+}
+
+function pollTelegram() {
+  const props = PropertiesService.getScriptProperties();
+  const chatId = String(props.getProperty('TELEGRAM_CHAT_ID') || '');
+  if (!props.getProperty('TELEGRAM_TOKEN') || !chatId) return;
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    const offset = Number(props.getProperty('TG_OFFSET') || 0);
+    const r = tg_('getUpdates', { offset: offset, timeout: 0, allowed_updates: ['message', 'callback_query'] });
+    let next = offset;
+    (r.result || []).forEach(function (u) {
+      next = Math.max(next, u.update_id + 1);
+      try {
+        if (u.callback_query) handleCallback_(u.callback_query, chatId);
+        else if (u.message && String(u.message.chat.id) === chatId && u.message.text) handleCommand_(u.message.text, chatId);
+      } catch (err) { console.error(err); }
+    });
+    if (next !== offset) props.setProperty('TG_OFFSET', String(next));
+  } finally { lock.releaseLock(); }
+}
+
+function handleCommand_(text, chatId) {
+  const cmd = text.trim().split(/[\s@]/)[0].toLowerCase();
+  if (cmd === '/thongke') send_(statsText_(stats_(), '📊 <b>Số liệu hiện tại</b>'), chatId);
+  else if (cmd === '/bxh') send_(rankText_(stats_(), 10), chatId);
+  else if (cmd === '/chuaxacnhan') send_(unconfText_(stats_(), 30), chatId);
+}
+
+function handleCallback_(q, chatId) {
+  const msg = q.message || {};
+  if (String((msg.chat || {}).id) !== chatId || !/^cf:/.test(q.data || '')) {
+    try { tg_('answerCallbackQuery', { callback_query_id: q.id }); } catch (e) {}
+    return;
+  }
+  const phone = q.data.slice(3);
+  const sh = getSheet_();
+  const R = rows_();
+  let target = null;
+  for (let i = R.length - 1; i >= 0; i--) {
+    if (R[i].phone.replace(/\D/g, '') === phone) { if (!R[i].confirmed) { target = R[i]; break; } if (!target) target = R[i]; }
+  }
+  const who = ((q.from || {}).first_name || 'team') + (q.from && q.from.last_name ? ' ' + q.from.last_name : '');
+  const when = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'HH:mm dd/MM');
+  if (target && !target.confirmed) sh.getRange(target.row, COL_CONFIRM).setValue('✅ ' + who + ' · ' + when);
+  try { tg_('answerCallbackQuery', { callback_query_id: q.id, text: target ? 'Đã đánh dấu xác nhận ✅' : 'Không tìm thấy khách trong Sheet' }); } catch (e) {}
+  if (target) tg_('editMessageReplyMarkup', { chat_id: chatId, message_id: msg.message_id,
+    reply_markup: { inline_keyboard: [[{ text: '✅ Đã xác nhận · ' + who + ' · ' + when, callback_data: 'done' }]] } });
 }
