@@ -15,8 +15,8 @@ const EVENT = {
   speaker: 'TS.BS Phan Chí Thành – Trưởng khoa Nam học và Y học giới tính, Bệnh viện Phụ sản Trung ương',
   host: 'Nguyễn Thị Lan Hương – Trưởng phòng Kinh doanh cấp cao, Manulife Vietnam',
   organizer: 'Phòng Hương Nguyễn HN26 – Manulife Việt Nam',
-  site: 'https://hoocmonhanhphuc.vercel.app',
-  banner: 'https://hoocmonhanhphuc.vercel.app/assets/email-banner.png'
+  site: 'https://workshop.huongbaohiem.com',
+  banner: 'https://workshop.huongbaohiem.com/assets/email-banner.png'
 };
 
 function doPost(e) {
