@@ -260,3 +260,10 @@ function testTelegram() {
     attend: 'Đi cùng bạn thân', friend: 'Thu Hà', referrer: 'Yến Lê', source: 'test' }, 0, 'đã gửi');
   console.log('Đã gửi thử. Kiểm tra Telegram.');
 }
+
+
+// Xem tên bot và link mở bot
+function getTelegramBotInfo() {
+  const r = tg_('getMe', {});
+  console.log(r.ok ? ('Bot: @' + r.result.username + '  ·  Mở: https://t.me/' + r.result.username) : JSON.stringify(r));
+}
