@@ -164,6 +164,8 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 .aopt input{width:18px;height:18px;accent-color:#D9638A;flex-shrink:0}.aopt span{color:#2E1A2F;flex:1;display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.aopt em{font-style:normal;font-weight:500;color:#B0446A;white-space:nowrap}
 .aopt:has(input:checked){border-color:#D9638A;background:#FDF3F6}
 @media(max-width:560px){.fee-r{grid-template-columns:1fr;gap:2px}.fee-t{font-size:20px}}#reg-form label{margin:12px 0 5px;font-size:13.5px}
+#reg-form select{width:100%;padding:11px 40px 11px 14px;border-radius:12px;border:1px solid #E7C7D3;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B0446A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--plum);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+#reg-form select:invalid{color:#9A7F8C}#reg-form select:focus{outline:none;border-color:#D9638A;box-shadow:0 0 0 3px rgba(217,99,138,.15)}
 #reg-form input[type=text],#reg-form input[type=tel],#reg-form input[type=email],#reg-form input[type=number],#reg-form textarea{padding:11px 14px;border-radius:12px;font-size:16px}
 .fg2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.fg2 .full{grid-column:1/-1}
 .hint{font-weight:300;font-size:12px;color:#8A5A72;margin-left:4px}
@@ -407,7 +409,8 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <div><label for="f-phone">SĐT (Zalo)</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx"></div>
 <div><label for="f-year">Năm sinh</label><input id="f-year" name="birthYear" type="number" inputmode="numeric" min="1950" max="2010" placeholder="1990"></div>
 <div class="full"><label for="f-email">Email <span class="hint">nhận thông tin và lịch chương trình</span></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="ban@email.com"></div>
-<div class="full"><label for="f-ref">Bạn biết chương trình từ ai?</label><input id="f-ref" name="referrer" type="text" required placeholder="Tên người giới thiệu, nhóm Zalo…"></div>
+<div class="full"><label for="f-refsel">Người giới thiệu</label><select id="f-refsel" required><option value="" disabled selected>Chọn người giới thiệu bạn</option><option>Nguyễn Trung Anh</option><option>Đào Hương Ly</option><option>Cung T. B. Huyền</option><option>Yến Lê</option><option value="__other">Khác (ghi tên)</option></select>
+<input id="f-ref" name="referrer" type="text" class="hidden" placeholder="Tên người giới thiệu hoặc nơi bạn biết chương trình" style="margin-top:8px"></div>
 </div>
 <label id="phi-tham-du">Hình thức tham dự</label>
 <div class="opts" id="f-type">
@@ -514,6 +517,8 @@ $("quiz-back").onclick = ()=>{ if(idx>0){idx--; showQ();} };
 document.querySelectorAll("[data-goquiz]").forEach(a=>a.addEventListener("click",()=>{ if(!result && $("quiz-q").classList.contains("hidden")){ idx=0; showQ(); } }));
 if (location.pathname.includes("kham-pha")) { idx=0; showQ(); setTimeout(()=>$("quiz").scrollIntoView(),50); }
 
+$("f-refsel").addEventListener("change",e=>{const o=e.target.value==="__other";$("f-ref").classList.toggle("hidden",!o);if(o)$("f-ref").focus();});
+{const m={"nguyen trung anh":"Nguyễn Trung Anh","dao huong ly":"Đào Hương Ly","dao phuong ly":"Đào Hương Ly","cung thi bich huyen":"Cung T. B. Huyền","yen le":"Yến Lê"}[(params.get("src")||"").toLowerCase().trim()];if(m)$("f-refsel").value=m;}
 document.querySelectorAll('input[name="attend"]').forEach(r=>r.addEventListener("change",()=>$("friend-wrap").classList.toggle("hidden", r.value!=="Đi cùng bạn thân" || !r.checked)));
 $("reg-form").addEventListener("submit", async e=>{
   e.preventDefault();
@@ -524,7 +529,10 @@ $("reg-form").addEventListener("submit", async e=>{
   if(!/^(0|\+84)\d{9}$/.test(phone)){ err.textContent="Số điện thoại chưa đúng, bạn kiểm tra lại giúp mình nhé."; err.classList.remove("hidden"); $("f-phone").focus(); return; }
   const email = $("f-email").value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent="Email chưa đúng, bạn kiểm tra lại giúp mình nhé (để nhận xác nhận và lịch chương trình)."; err.classList.remove("hidden"); $("f-email").focus(); return; }
-  if(!$("f-ref").value.trim()){ err.textContent="Bạn cho mình biết người giới thiệu hoặc bạn biết chương trình từ đâu nhé."; err.classList.remove("hidden"); $("f-ref").focus(); return; }
+  const refSel=$("f-refsel").value;
+  if(!refSel){ err.textContent="Bạn chọn giúp mình người giới thiệu nhé."; err.classList.remove("hidden"); $("f-refsel").focus(); return; }
+  const referrer = refSel==="__other" ? $("f-ref").value.trim() : refSel;
+  if(!referrer){ err.textContent="Bạn ghi giúp mình tên người giới thiệu hoặc nơi bạn biết chương trình nhé."; err.classList.remove("hidden"); $("f-ref").focus(); return; }
   const attend = (document.querySelector('input[name="attend"]:checked')||{}).value||"";
   if(!attend){ err.textContent="Bạn chọn giúp mình hình thức tham dự nhé."; err.classList.remove("hidden"); $("f-type").scrollIntoView({block:"center"}); return; }
   let friend = "";
@@ -537,7 +545,7 @@ $("reg-form").addEventListener("submit", async e=>{
   if(!CONFIG.endpoint){ err.textContent="Form chưa được kết nối. Ban tổ chức cần dán đường dẫn Google Apps Script vào CONFIG."; err.classList.remove("hidden"); return; }
   const consent = $("f-consent").checked;
   const data = new URLSearchParams({
-    name, phone, birthYear: $("f-year").value, question: $("f-q").value.trim(), referrer: $("f-ref").value.trim(), source,
+    name, phone, birthYear: $("f-year").value, question: $("f-q").value.trim(), referrer, source,
     email, quizScore: result ? result.score : "", quizLevel: result ? result.level : "", quizText: result ? result.text : "",
     consent: consent ? "yes" : "no", attend, friend
   });
