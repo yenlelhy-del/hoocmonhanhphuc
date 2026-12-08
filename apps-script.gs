@@ -12,7 +12,7 @@ const EVENT = {
   startUtc: '20261212T013000Z',   // 8:30 giờ Việt Nam
   endUtc: '20261212T040000Z',     // 11:00 giờ Việt Nam
   place: 'Phòng Event 1-2, Tầng 2, Toà MClass, 106 Chùa Láng, Hà Nội',
-  speaker: 'TS.BS Phan Chí Thành – Bác sĩ chuyên khoa sản phụ khoa, sức khỏe sinh sản và y học giới tính, Bệnh viện Phụ sản Trung ương',
+  speaker: 'TS.BS Phan Chí Thành – Bác sĩ sản phụ khoa, sức khỏe sinh sản và y học giới tính, hiện công tác tại Bệnh viện Phụ sản Trung ương',
   host: 'Nguyễn Thị Lan Hương – Trưởng phòng Kinh doanh cấp cao, Manulife Vietnam',
   organizer: 'Phòng Hương Nguyễn HN26 – Manulife Việt Nam',
   site: 'https://workshop.huongbaohiem.com',
