@@ -409,7 +409,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
 <div><label for="f-phone">SĐT (Zalo)</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx"></div>
 <div><label for="f-year">Năm sinh</label><input id="f-year" name="birthYear" type="number" inputmode="numeric" min="1950" max="2010" placeholder="1990"></div>
 <div class="full"><label for="f-email">Email <span class="hint">nhận thông tin và lịch chương trình</span></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="ban@email.com"></div>
-<div class="full"><label for="f-refsel">Người giới thiệu</label><select id="f-refsel" required><option value="" disabled selected>Chọn người giới thiệu bạn</option><option>Nguyễn Lan Hương</option><option>Nguyễn Trung Anh</option><option>Đào Hương Ly</option><option>Cung Thị Bích Huyền</option><option>Yến Lê</option><option>Phạm Thị Thái Hà</option><option value="__other">Khác (ghi tên)</option></select>
+<div class="full"><label for="f-refsel">Người giới thiệu</label><select id="f-refsel" required><option value="" disabled selected>Chọn người giới thiệu bạn</option><option>Nguyễn Lan Hương</option><option>Nguyễn Trung Anh</option><option>Đào Hương Ly</option><option>Cung Thị Bích Huyền</option><option>Yến Lê</option><option>Phạm Thị Thái Hà</option><option>Hoàng Thị Mến</option><option value="__other">Khác (ghi tên)</option></select>
 <input id="f-ref" name="referrer" type="text" class="hidden" placeholder="Tên người giới thiệu hoặc nơi bạn biết chương trình" style="margin-top:8px"></div>
 </div>
 <label id="phi-tham-du">Hình thức tham dự</label>
@@ -518,7 +518,7 @@ document.querySelectorAll("[data-goquiz]").forEach(a=>a.addEventListener("click"
 if (location.pathname.includes("kham-pha")) { idx=0; showQ(); setTimeout(()=>$("quiz").scrollIntoView(),50); }
 
 $("f-refsel").addEventListener("change",e=>{const o=e.target.value==="__other";$("f-ref").classList.toggle("hidden",!o);if(o)$("f-ref").focus();});
-{const m={"nguyen lan huong":"Nguyễn Lan Hương","nguyen trung anh":"Nguyễn Trung Anh","dao huong ly":"Đào Hương Ly","dao phuong ly":"Đào Hương Ly","cung thi bich huyen":"Cung Thị Bích Huyền","yen le":"Yến Lê","pham thi thai ha":"Phạm Thị Thái Hà"}[(params.get("src")||"").toLowerCase().trim()];if(m)$("f-refsel").value=m;}
+{const m={"nguyen lan huong":"Nguyễn Lan Hương","nguyen trung anh":"Nguyễn Trung Anh","dao huong ly":"Đào Hương Ly","dao phuong ly":"Đào Hương Ly","cung thi bich huyen":"Cung Thị Bích Huyền","yen le":"Yến Lê","pham thi thai ha":"Phạm Thị Thái Hà","hoang thi men":"Hoàng Thị Mến"}[(params.get("src")||"").toLowerCase().trim()];if(m)$("f-refsel").value=m;}
 document.querySelectorAll('input[name="attend"]').forEach(r=>r.addEventListener("change",()=>$("friend-wrap").classList.toggle("hidden", r.value!=="Đi cùng bạn thân" || !r.checked)));
 $("reg-form").addEventListener("submit", async e=>{
   e.preventDefault();
