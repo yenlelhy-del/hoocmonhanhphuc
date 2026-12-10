@@ -20,6 +20,8 @@ const EVENT = {
 };
 
 function doPost(e) {
+  const p0 = (e && e.parameter) || {};
+  if (p0.type === 'quiz' || p0.type === 'quiz_contact') return handleQuiz_(p0);
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   let row, sheet;
@@ -433,4 +435,61 @@ function handleCallback_(q, chatId) {
   try { tg_('answerCallbackQuery', { callback_query_id: q.id, text: target ? 'Đã đánh dấu xác nhận ✅' : 'Không tìm thấy khách trong Sheet' }); } catch (e) {}
   if (target) tg_('editMessageReplyMarkup', { chat_id: chatId, message_id: msg.message_id,
     reply_markup: { inline_keyboard: [[{ text: '✅ Đã xác nhận · ' + who + ' · ' + when, callback_data: 'done' }]] } });
+}
+
+
+// ===== Quiz độc lập (workshop.huongbaohiem.com/quiz) → tab "Quiz" =====
+const QUIZ_SHEET = 'Quiz';
+const QUIZ_HEADERS = ['Thời gian', 'Mã lượt', 'Điểm', 'Mức', 'Đáp án 10 câu (0-2)', 'Nguồn',
+                      'Họ tên', 'SĐT (Zalo)', 'Muốn giữ chỗ', 'Thời gian để lại liên hệ'];
+
+function quizSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(QUIZ_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(QUIZ_SHEET);
+    sh.appendRow(QUIZ_HEADERS);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function handleQuiz_(p) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss');
+  const qid = clean_(p.qid).slice(0, 40);
+  let total = 0;
+  try {
+    const sh = quizSheet_();
+    if (p.type === 'quiz') {
+      sh.appendRow([now, qid, clean_(p.score), clean_(p.level), "'" + clean_(p.answers), clean_(p.source), '', '', '', '']);
+    } else {
+      const n = sh.getLastRow() - 1;
+      let row = 0;
+      if (n > 0 && qid) {
+        const ids = sh.getRange(2, 2, n, 1).getValues();
+        for (let i = ids.length - 1; i >= 0; i--) { if (String(ids[i][0]) === qid) { row = i + 2; break; } }
+      }
+      const contact = [clean_(p.name), "'" + String(p.phone || '').slice(0, 20), clean_(p.join), now];
+      if (row) sh.getRange(row, 7, 1, 4).setValues([contact]);
+      else sh.appendRow([now, qid, clean_(p.score), clean_(p.level), "'" + clean_(p.answers), clean_(p.source)].concat(contact));
+    }
+    total = sh.getLastRow() - 1;
+  } finally {
+    lock.releaseLock();
+  }
+  if (p.type === 'quiz_contact') {
+    try {
+      send_([
+        '🌙 <b>Lead mới từ Quiz</b> · Hoocmon Hạnh Phúc',
+        '👤 ' + h_(p.name) + ' · 📱 ' + h_(p.phone),
+        '🔮 ' + h_(p.level) + ' (' + h_(p.score) + '/20)',
+        '🎟 Muốn giữ chỗ: ' + h_(p.join),
+        '🔗 Nguồn: ' + h_(p.source),
+        '📊 Tổng lượt làm quiz: ' + total
+      ]);
+    } catch (err) { console.error('Telegram quiz: ' + err); }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }
