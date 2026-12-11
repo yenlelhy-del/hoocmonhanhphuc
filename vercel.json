@@ -8,6 +8,10 @@
     {
       "source": "/trac-nghiem",
       "destination": "/quiz"
+    },
+    {
+      "source": "/danh-gia",
+      "destination": "/khao-sat"
     }
   ],
   "headers": [

@@ -22,6 +22,7 @@ const EVENT = {
 function doPost(e) {
   const p0 = (e && e.parameter) || {};
   if (p0.type === 'quiz' || p0.type === 'quiz_contact') return handleQuiz_(p0);
+  if (p0.type === 'survey') return handleSurvey_(p0);
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   let row, sheet;
@@ -491,5 +492,46 @@ function handleQuiz_(p) {
       ]);
     } catch (err) { console.error('Telegram quiz: ' + err); }
   }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+// ===== Khảo sát sau workshop (workshop.huongbaohiem.com/khao-sat) → tab "Khao sat" =====
+const SURVEY_SHEET = 'Khao sat';
+const SURVEY_HEADERS = ['Thời gian', 'Họ tên', 'SĐT (Zalo)', 'Điểm (1-10)', 'Lý do chấm điểm', 'Nội dung ấn tượng',
+  'Muốn nghe thêm', 'Hành động tiếp theo', 'Nhu cầu tài chính', 'Thời gian thuận tiện', 'Hình thức',
+  'Tư vấn viên mong muốn', 'Đồng ý liên hệ', 'Nguồn', 'Đã liên hệ'];
+
+function handleSurvey_(p) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss');
+  let n = 0;
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName(SURVEY_SHEET);
+    if (!sh) { sh = ss.insertSheet(SURVEY_SHEET); sh.appendRow(SURVEY_HEADERS); sh.setFrozenRows(1); }
+    sh.appendRow([now, clean_(p.name), p.phone ? "'" + String(p.phone).slice(0, 20) : '', clean_(p.score), clean_(p.why),
+      clean_(p.topics), clean_(p.topicOther), clean_(p.actions), clean_(p.finance), clean_(p.slots), clean_(p.modes),
+      clean_(p.advisor), clean_(p.consent), clean_(p.source), '']);
+    n = sh.getLastRow() - 1;
+  } finally {
+    lock.releaseLock();
+  }
+  try {
+    const booking = /Tư vấn/.test(String(p.actions || ''));
+    const lines = [
+      (booking ? '📅 <b>Đặt lịch tư vấn mới</b>' : '📝 <b>Khảo sát mới</b>') + ' · Hoocmon Hạnh Phúc #' + n,
+      '⭐ Điểm: <b>' + h_(p.score) + '/10</b>' + (p.why ? ' · ' + h_(p.why) : '')
+    ];
+    if (p.name || p.phone) lines.push('👤 ' + h_(p.name) + (p.phone ? ' · 📱 ' + h_(p.phone) : ''));
+    if (p.topics) lines.push('💡 Ấn tượng: ' + h_(p.topics));
+    if (p.actions) lines.push('➡️ ' + h_(p.actions));
+    if (p.finance) lines.push('💼 Tài chính: ' + h_(p.finance));
+    if (p.advisor) lines.push('🤝 Muốn gặp: ' + h_(p.advisor));
+    if (p.slots || p.modes) lines.push('🕒 ' + h_([p.slots, p.modes].filter(String).join(' · ')));
+    if (p.topicOther) lines.push('🗒 Muốn nghe thêm: ' + h_(p.topicOther));
+    send_(lines);
+  } catch (err) { console.error('Telegram survey: ' + err); }
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }
