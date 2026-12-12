@@ -566,7 +566,8 @@ function ciEvents_() {
   const n = sh.getLastRow() - 1;
   if (n < 1) return [];
   return sh.getRange(2, 1, n, CHECKIN_HEADERS.length).getValues().map(function (r) {
-    return { time: String(r[0]), id: String(r[1]), name: String(r[2]), phone: String(r[3]).replace(/^'/, ''),
+    const t = r[0] instanceof Date ? Utilities.formatDate(r[0], 'Asia/Ho_Chi_Minh', 'HH:mm') : (String(r[0]).match(/(\d{1,2}:\d{2}):\d{2}/) || ['', ''])[1];
+    return { time: t, id: String(r[1]), name: String(r[2]), phone: String(r[3]).replace(/^'/, ''),
       kind: String(r[4]), ref: String(r[5]), note: String(r[6]), status: String(r[7]) };
   });
 }
@@ -619,7 +620,7 @@ function ciGuests_() {
   guests.forEach(function (g) {
     const s = state[g.id];
     g.in = !!(s && s.status === 'in');
-    g.at = g.in ? s.time.slice(-8, -3) : '';
+    g.at = g.in ? s.time : '';
   });
   return guests.filter(function (g) { return !(g.kind === 'Khách thêm' && state[g.id] && state[g.id].status === 'del'); });
 }
