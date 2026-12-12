@@ -23,6 +23,7 @@ function doPost(e) {
   const p0 = (e && e.parameter) || {};
   if (p0.type === 'quiz' || p0.type === 'quiz_contact') return handleQuiz_(p0);
   if (p0.type === 'survey') return handleSurvey_(p0);
+  if (String(p0.type || '').indexOf('ci_') === 0) return handleCheckin_(p0);
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   let row, sheet;
@@ -534,4 +535,118 @@ function handleSurvey_(p) {
     send_(lines);
   } catch (err) { console.error('Telegram survey: ' + err); }
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+// ===================== CHECK-IN NỘI BỘ (trang /checkin) =====================
+// Mã truy cập không lưu trong code: chỉ lưu SHA-256 của mã.
+const CHECKIN_KEY_SHA256 = '53686f0b355cdca3cd66d7fd46bc0a9e1d6131257be48d085f9320e26bdd86d3';
+const CHECKIN_SHEET = 'Check-in';
+const CHECKIN_HEADERS = ['Thời gian', 'Mã khách', 'Họ tên', 'SĐT', 'Loại', 'Người giới thiệu', 'Ghi chú', 'Trạng thái', 'Thiết bị'];
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+function sha256Hex_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s || ''), Utilities.Charset.UTF_8)
+    .map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+function phoneKey_(s) {
+  const d = String(s || '').replace(/\D/g, '');
+  return d.length >= 9 ? d.slice(-9) : '';
+}
+function ciSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(CHECKIN_SHEET);
+  if (!sh) { sh = ss.insertSheet(CHECKIN_SHEET); sh.appendRow(CHECKIN_HEADERS); sh.setFrozenRows(1); }
+  return sh;
+}
+function ciEvents_() {
+  const sh = ciSheet_();
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, CHECKIN_HEADERS.length).getValues().map(function (r) {
+    return { time: String(r[0]), id: String(r[1]), name: String(r[2]), phone: String(r[3]).replace(/^'/, ''),
+      kind: String(r[4]), ref: String(r[5]), note: String(r[6]), status: String(r[7]) };
+  });
+}
+
+// Danh sách khách đã loại trùng (theo SĐT, nếu không có SĐT thì theo tên)
+function ciGuests_() {
+  const guests = [], byKey = {}, byName = {};
+  rows_().forEach(function (r) {
+    if (!String(r.name).trim()) return;
+    const pk = phoneKey_(r.phone), nk = normName_(r.name);
+    let g = (pk && byKey[pk]) || (!pk && byName[nk]);
+    if (!g) {
+      g = { id: 'r:' + (pk || nk), name: r.name.trim(), phone: r.phone, ref: r.referrer, attend: r.attend,
+        kind: 'Đăng ký', dup: 0, regTime: String(r.time) };
+      guests.push(g);
+      if (pk) byKey[pk] = g;
+      byName[nk] = g;
+    } else { g.dup++; }
+    const f = String(r.friend || '').trim();
+    if (f && !/^(không|khong|ko|0|-|no)$/i.test(f)) {
+      const fpk = phoneKey_(f);
+      const fname = f.replace(/[\d\s.+()\-]{8,}/g, ' ').replace(/\s+/g, ' ').trim() || f;
+      const fk = fpk || normName_(fname);
+      if (fpk && fpk === pk) { /* SĐT bạn đi cùng trùng người đăng ký: vẫn tính là 1 khách riêng theo tên */ }
+      const fid = 'f:' + (pk || nk) + ':' + normName_(fname);
+      if (fpk && byKey[fpk] && fpk !== pk) return; // bạn đi cùng đã tự đăng ký
+      if (guests.some(function (x) { return x.id === fid; })) return;
+      if (normName_(fname) === nk) return; // tự ghi tên mình vào ô bạn đi cùng
+      guests.push({ id: fid, name: fname, phone: fpk && fpk !== pk ? f.replace(/[^\d+]/g, '') : '', ref: r.referrer,
+        attend: r.attend, kind: 'Đi cùng', with: r.name.trim(), dup: 0 });
+    }
+  });
+  // bỏ bạn đi cùng nếu người đó cũng tự đăng ký (trùng SĐT, hoặc không SĐT mà trùng nguyên họ tên)
+  for (let i = guests.length - 1; i >= 0; i--) {
+    const g = guests[i];
+    if (g.kind !== 'Đi cùng') continue;
+    const k = phoneKey_(g.phone);
+    const hit = guests.some(function (x) {
+      return x.kind === 'Đăng ký' && ((k && phoneKey_(x.phone) === k) || (!k && normName_(x.name) === normName_(g.name) && normName_(g.name).indexOf(' ') > 0));
+    });
+    if (hit) guests.splice(i, 1);
+  }
+  const ev = ciEvents_(), state = {};
+  ev.forEach(function (e) {
+    if (e.id.indexOf('w:') === 0 && !state[e.id] && e.status !== 'out') {
+      guests.push({ id: e.id, name: e.name, phone: e.phone, ref: e.ref, kind: 'Khách thêm', note: e.note, dup: 0 });
+    }
+    state[e.id] = { status: e.status, time: e.time };
+  });
+  guests.forEach(function (g) {
+    const s = state[g.id];
+    g.in = !!(s && s.status === 'in');
+    g.at = g.in ? s.time.slice(-8, -3) : '';
+  });
+  return guests.filter(function (g) { return !(g.kind === 'Khách thêm' && state[g.id] && state[g.id].status === 'del'); });
+}
+
+function handleCheckin_(p) {
+  if (!p.key || sha256Hex_(p.key) !== CHECKIN_KEY_SHA256) return json_({ ok: false, err: 'key' });
+  const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss');
+  if (p.type === 'ci_list') return json_({ ok: true, guests: ciGuests_(), now: now });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = ciSheet_();
+    const dev = clean_(p.dev).slice(0, 40);
+    if (p.type === 'ci_set') {
+      const st = p.status === 'out' ? 'out' : (p.status === 'del' && String(p.id).indexOf('w:') === 0 ? 'del' : 'in');
+      sh.appendRow([now, clean_(p.id), clean_(p.name), p.phone ? "'" + String(p.phone).slice(0, 20) : '', clean_(p.kind), clean_(p.ref), '', st, dev]);
+    } else if (p.type === 'ci_add') {
+      const name = String(p.name || '').trim();
+      if (!name) return json_({ ok: false, err: 'name' });
+      const pk = phoneKey_(p.phone);
+      const exist = ciGuests_().filter(function (g) {
+        return (pk && phoneKey_(g.phone) === pk) || normName_(g.name) === normName_(name) && (!pk || !g.phone);
+      })[0];
+      if (exist && p.force !== '1') return json_({ ok: false, err: 'dup', guest: exist });
+      const id = 'w:' + Date.now();
+      sh.appendRow([now, id, clean_(name), p.phone ? "'" + String(p.phone).slice(0, 20) : '', 'Khách thêm', clean_(p.ref), clean_(p.note), 'in', dev]);
+    }
+  } finally { lock.releaseLock(); }
+  return json_({ ok: true, guests: ciGuests_(), now: now });
 }

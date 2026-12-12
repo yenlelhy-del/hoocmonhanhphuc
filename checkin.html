@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F3B27">
+<title>Check-in · Hoocmon Hạnh Phúc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--g:#0F3B27;--g2:#1E5A3C;--gold:#E6C987;--gold2:#C9A45E;--bg:#F4F1E8;--line:#E2DCCB;--mut:#6F7A70;--ok:#1E7A4C}
+html,body{margin:0;background:var(--bg);font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1B2A20;font-size:15px}
+button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(160deg,var(--g2),var(--g));color:#F6F3E8;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ttl{font-weight:600;font-size:16px}.ttl small{display:block;font-weight:400;font-size:11.5px;color:#C9DCCB;margin-top:1px}
+.count{text-align:right;line-height:1.1}.count b{font-size:26px;color:var(--gold);font-weight:600}.count span{font-size:13px;color:#C9DCCB}
+.bar{height:5px;border-radius:9px;background:rgba(255,255,255,.15);margin:10px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .4s}
+.search{position:relative}.search input{width:100%;border:0;border-radius:12px;padding:12px 40px 12px 14px;font-size:16px;background:#fff;color:#1B2A20;outline:none}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;color:#999;padding:6px 8px;display:none}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+.tabs button{flex:0 0 auto;border:1px solid rgba(230,201,135,.45);background:transparent;color:#E8F0E6;border-radius:999px;padding:6px 12px;font-size:13px}
+.tabs button.on{background:var(--gold);color:var(--g);border-color:var(--gold);font-weight:600}
+.list{padding:10px 10px 110px}
+.it{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.it.in{background:#EAF5EE;border-color:#B9DDC6}
+.info{flex:1;min-width:0}
+.nm{font-weight:600;font-size:16px;line-height:1.25;word-break:break-word}
+.meta{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.4}
+.meta a{color:var(--g2);text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;margin-right:4px;vertical-align:1px}
+.t-f{background:#FFF1D6;color:#8A5A00}.t-w{background:#E6E1F5;color:#4B3A8C}.t-d{background:#FDE7E7;color:#A33}
+.cb{flex:0 0 auto;border:0;border-radius:12px;padding:12px 14px;min-width:96px;font-weight:600;font-size:14px;background:var(--g);color:#fff}
+.cb.in{background:#fff;color:var(--ok);border:1.5px solid var(--ok)}
+.cb[disabled]{opacity:.55}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));border:0;border-radius:999px;padding:15px 20px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--g);font-weight:600;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.sync{position:fixed;left:12px;bottom:calc(22px + env(safe-area-inset-bottom));font-size:11.5px;color:var(--mut);background:rgba(244,241,232,.92);padding:4px 8px;border-radius:8px}
+.mask{position:fixed;inset:0;background:rgba(10,25,16,.55);display:none;align-items:flex-end;z-index:20}
+.mask.on{display:flex}
+.sheet{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 12px;font-size:18px;color:var(--g)}
+.fl{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px}
+.fi{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;background:#FBFAF6;outline:none}
+.fi:focus{border-color:var(--g2)}
+.row2{display:flex;gap:8px;margin-top:16px}.row2 button{flex:1;border:0;border-radius:12px;padding:14px;font-weight:600}
+.b1{background:var(--g);color:#fff}.b2{background:#EEE9DC;color:#333}
+.warn{background:#FFF4E0;border:1px solid #F0CF8A;border-radius:10px;padding:10px;font-size:13.5px;margin-top:12px;display:none}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-120%);background:#13281C;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;transition:transform .25s;max-width:90vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,var(--g2),var(--g));color:#F6F3E8;text-align:center}
+.gate input{max-width:320px;text-align:center;margin-top:14px}
+.gate button{margin-top:12px;max-width:320px;width:100%}
+</style>
+</head>
+<body>
+<div id="gate" class="gate" style="display:none">
+  <div style="font-size:12px;letter-spacing:3px;color:var(--gold)">NỘI BỘ · HN26</div>
+  <div style="font-size:22px;font-weight:600;margin-top:8px">Check-in Hoocmon Hạnh Phúc</div>
+  <div style="font-size:13.5px;color:#C9DCCB;margin-top:6px">Mở bằng link nội bộ, hoặc nhập mã truy cập</div>
+  <input id="gk" class="fi" autocomplete="off" autocapitalize="off" placeholder="Mã truy cập">
+  <button class="row2 b1" style="display:block;border:0;border-radius:12px;padding:14px;font-weight:600;background:var(--gold);color:var(--g)" onclick="tryKey(document.getElementById('gk').value)">Vào trang check-in</button>
+  <div id="gerr" style="color:#FFC9C9;font-size:13px;margin-top:10px"></div>
+</div>
+
+<div id="app" style="display:none">
+  <div class="top">
+    <div class="hrow">
+      <div class="ttl">Check-in · 12/12<small>Hoocmon Hạnh Phúc · MClass</small></div>
+      <div class="count"><b id="cIn">0</b><span> / <span id="cAll">0</span> đã đến</span></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="search"><input id="q" type="search" placeholder="Tìm tên hoặc 3–4 số cuối SĐT" autocomplete="off"><button id="qx" aria-label="Xoá">×</button></div>
+    <div class="tabs" id="tabs">
+      <button data-f="all" class="on">Tất cả</button>
+      <button data-f="no">Chưa đến</button>
+      <button data-f="in">Đã đến</button>
+      <button data-f="walk">Khách thêm</button>
+    </div>
+  </div>
+  <div class="list" id="list"><div class="empty">Đang tải danh sách…</div></div>
+  <div class="sync" id="sync"></div>
+  <button class="fab" onclick="openAdd()">+ Thêm khách</button>
+</div>
+
+<div class="mask" id="addM" onclick="if(event.target===this)closeAdd()">
+  <div class="sheet">
+    <h3>Thêm khách tại sự kiện</h3>
+    <label class="fl">Họ tên *</label><input id="aN" class="fi" autocomplete="off">
+    <label class="fl">SĐT (Zalo)</label><input id="aP" class="fi" type="tel" inputmode="tel" autocomplete="off">
+    <label class="fl">Người giới thiệu</label>
+    <select id="aR" class="fi">
+      <option value="">— Chọn —</option>
+      <option>Nguyễn Lan Hương</option><option>Nguyễn Trung Anh</option><option>Đào Hương Ly</option>
+      <option>Cung Thị Bích Huyền</option><option>Yến Lê</option><option>Phạm Thị Thái Hà</option>
+      <option>Hoàng Thị Mến</option><option>Khác</option>
+    </select>
+    <label class="fl">Ghi chú (đi cùng ai…)</label><input id="aNote" class="fi" autocomplete="off">
+    <div class="warn" id="aW"></div>
+    <div class="row2"><button class="b2" onclick="closeAdd()">Huỷ</button><button class="b1" id="aGo" onclick="addGuest()">Thêm &amp; check-in</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbwNWVCLGrgEz-CBmXdpgFEU5j2vynoEjNb3jsJOct4EpIWHToOSN09iwx1dMmQkbLoX/exec";
+const LS = 'hhp_ci_key';
+let KEY = '', G = [], F = 'all', busy = {}, lastSync = 0;
+const DEV = (function(){ try{ let d = localStorage.getItem('hhp_ci_dev'); if(!d){ d = 'mb-' + Math.random().toString(36).slice(2,6); localStorage.setItem('hhp_ci_dev', d);} return d; }catch(e){ return 'mb'; } })();
+const $ = id => document.getElementById(id);
+const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase().trim();
+const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2200); }
+
+async function api(type, data){
+  const body = new URLSearchParams(Object.assign({type, key: KEY, dev: DEV}, data||{}));
+  const r = await fetch(API, {method:'POST', body});
+  return r.json();
+}
+
+async function tryKey(k){
+  k = String(k||'').trim(); if(!k) return;
+  $('gerr').textContent = 'Đang kiểm tra…';
+  KEY = k;
+  try{
+    const r = await api('ci_list');
+    if(!r.ok){ $('gerr').textContent = 'Mã truy cập không đúng.'; KEY=''; try{localStorage.removeItem(LS)}catch(e){}; return; }
+    try{ localStorage.setItem(LS, k); }catch(e){}
+    $('gate').style.display='none'; $('app').style.display='block';
+    apply(r); setInterval(refresh, 15000);
+  }catch(e){ $('gerr').textContent = 'Không kết nối được, thử lại nhé.'; }
+}
+
+function apply(r){
+  if(!r || !r.ok) return;
+  // giữ trạng thái đang bấm dở trên máy này
+  const pend = {}; G.forEach(g=>{ if(busy[g.id]) pend[g.id]=g; });
+  G = r.guests.map(g => pend[g.id] ? Object.assign(g, {in: pend[g.id].in, at: pend[g.id].at}) : g);
+  lastSync = Date.now(); render();
+}
+async function refresh(){ try{ apply(await api('ci_list')); }catch(e){} }
+
+function render(){
+  const q = norm($('q').value), qd = $('q').value.replace(/\D/g,'');
+  $('qx').style.display = q ? 'block' : 'none';
+  const nIn = G.filter(g=>g.in).length;
+  $('cIn').textContent = nIn; $('cAll').textContent = G.length;
+  $('bar').style.width = (G.length ? nIn/G.length*100 : 0) + '%';
+  let L = G.filter(g => F==='all' || (F==='in' && g.in) || (F==='no' && !g.in) || (F==='walk' && g.kind==='Khách thêm'));
+  if(q) L = L.filter(g => norm(g.name).includes(q) || norm(g.with).includes(q) || (qd.length>=3 && String(g.phone).replace(/\D/g,'').includes(qd)));
+  L.sort((a,b)=> (a.in-b.in) || norm(a.name).localeCompare(norm(b.name)));
+  if(!L.length){ $('list').innerHTML = '<div class="empty">'+(q?'Không tìm thấy “'+esc($('q').value)+'”.<br><br><button class="cb" onclick="openAdd(true)">+ Thêm khách này</button>':'Không có khách nào.')+'</div>'; return; }
+  $('list').innerHTML = L.map(g => {
+    const tags = (g.kind==='Đi cùng' ? '<span class="tag t-f">Đi cùng</span>' : '') + (g.kind==='Khách thêm' ? '<span class="tag t-w">Khách thêm</span>' : '') + (g.dup ? '<span class="tag t-d">ĐK '+(g.dup+1)+' lần</span>' : '');
+    const ph = g.phone ? '<a href="tel:'+esc(g.phone.replace(/[^\d+]/g,''))+'">'+esc(g.phone)+'</a>' : '';
+    const meta = [ph, g.with ? 'đi cùng '+esc(g.with) : '', g.ref ? 'GT: '+esc(g.ref) : '', g.note ? esc(g.note) : ''].filter(Boolean).join(' · ');
+    return '<div class="it'+(g.in?' in':'')+'"><div class="info"><div class="nm">'+tags+esc(g.name)+'</div><div class="meta">'+meta+'</div></div>'+
+      '<button class="cb'+(g.in?' in':'')+'" '+(busy[g.id]?'disabled':'')+' onclick="toggle(\''+esc(g.id).replace(/'/g,"\\'")+'\')">'+(g.in?'✓ '+(g.at||'Đã đến'):'Check-in')+'</button></div>';
+  }).join('');
+}
+
+async function toggle(id){
+  const g = G.find(x=>x.id===id); if(!g || busy[id]) return;
+  if(g.in && !confirm('Huỷ check-in của '+g.name+'?')) return;
+  const to = g.in ? 'out' : 'in';
+  busy[id]=1; g.in = to==='in'; g.at = g.in ? new Date().toTimeString().slice(0,5) : ''; render();
+  try{
+    const r = await api('ci_set', {id, status: to, name: g.name, phone: g.phone, kind: g.kind, ref: g.ref});
+    delete busy[id];
+    if(!r.ok) throw 0;
+    apply(r); if(to==='in') toast('✓ Đã check-in '+g.name);
+  }catch(e){ delete busy[id]; g.in = to!=='in'; render(); toast('Lỗi mạng, bấm lại giúp nhé'); }
+}
+
+function openAdd(fromSearch){
+  $('aN').value = fromSearch ? $('q').value.replace(/\d/g,'').trim() : '';
+  $('aP').value = fromSearch ? $('q').value.replace(/[^\d]/g,'') : '';
+  $('aR').value=''; $('aNote').value=''; $('aW').style.display='none'; $('aGo').dataset.force='';
+  $('aGo').textContent='Thêm & check-in';
+  $('addM').classList.add('on'); setTimeout(()=>$('aN').focus(),150);
+}
+function closeAdd(){ $('addM').classList.remove('on'); }
+
+async function addGuest(){
+  const name=$('aN').value.trim(); if(!name){ $('aN').focus(); return; }
+  const btn=$('aGo'); btn.disabled=true; btn.textContent='Đang lưu…';
+  try{
+    const r = await api('ci_add', {name, phone:$('aP').value.trim(), ref:$('aR').value, note:$('aNote').value.trim(), force: btn.dataset.force||''});
+    if(!r.ok && r.err==='dup'){
+      const x=r.guest;
+      $('aW').innerHTML = 'Đã có khách trùng: <b>'+esc(x.name)+'</b>'+(x.phone?' · '+esc(x.phone):'')+(x.in?' (đã check-in '+esc(x.at)+')':' (chưa check-in)')+
+        '<div class="row2" style="margin-top:10px">'+(x.in?'':'<button class="b1" onclick="useExisting(\''+esc(x.id).replace(/\'/g,"\\'")+'\')">Check-in khách này</button>')+'<button class="b2" onclick="forceAdd()">Vẫn thêm mới</button></div>';
+      $('aW').style.display='block'; btn.disabled=false; btn.textContent='Thêm & check-in'; return;
+    }
+    if(!r.ok) throw 0;
+    closeAdd(); apply(r); toast('✓ Đã thêm & check-in '+name);
+  }catch(e){ toast('Lỗi mạng, thử lại nhé'); }
+  btn.disabled=false; btn.textContent='Thêm & check-in';
+}
+function forceAdd(){ $('aGo').dataset.force='1'; $('aW').style.display='none'; addGuest(); }
+function useExisting(id){ closeAdd(); $('q').value=''; render(); toggle(id); }
+
+$('q').addEventListener('input', render);
+$('qx').onclick = () => { $('q').value=''; render(); $('q').focus(); };
+$('tabs').onclick = e => { const b=e.target.closest('button'); if(!b) return; F=b.dataset.f; [...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b)); render(); };
+setInterval(()=>{ if(lastSync) $('sync').textContent = 'Cập nhật '+Math.round((Date.now()-lastSync)/1000)+' giây trước'; }, 1000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && KEY) refresh(); });
+
+(function init(){
+  let k = '';
+  const m = location.hash.match(/k=([^&]+)/);
+  if(m){ k = decodeURIComponent(m[1]); history.replaceState(null,'',location.pathname); }
+  if(!k){ try{ k = localStorage.getItem(LS)||''; }catch(e){} }
+  $('gate').style.display='flex';
+  if(k){ $('gk').value=''; tryKey(k); }
+})();
+</script>
+</body>
+</html>
