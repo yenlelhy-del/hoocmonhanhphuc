@@ -627,10 +627,14 @@ function ciGuests_() {
       });
     }
   } catch (err) { console.error('VIP: ' + err); }
-  const ev = ciEvents_(), state = {};
+  const ev = ciEvents_(), state = {}, calls = {};
   ev.forEach(function (e) {
     if (e.id.indexOf('w:') === 0 && !state[e.id] && e.status !== 'out') {
       guests.push({ id: e.id, name: e.name, phone: e.phone, ref: e.ref, kind: 'Khách thêm', note: e.note, dup: 0 });
+    }
+    if (e.status === 'call' || e.status === 'uncall') {
+      calls[e.id] = e.status === 'call' ? { time: e.time, by: e.note } : null;
+      return;
     }
     state[e.id] = { status: e.status, time: e.time };
   });
@@ -638,6 +642,9 @@ function ciGuests_() {
     const s = state[g.id];
     g.in = !!(s && s.status === 'in');
     g.at = g.in ? s.time : '';
+    const c = calls[g.id];
+    g.called = c ? c.time : '';
+    g.calledBy = c ? c.by : '';
   });
   return guests.filter(function (g) { return !(g.kind === 'Khách thêm' && state[g.id] && state[g.id].status === 'del'); });
 }
@@ -652,8 +659,8 @@ function handleCheckin_(p) {
     const sh = ciSheet_();
     const dev = clean_(p.dev).slice(0, 40);
     if (p.type === 'ci_set') {
-      const st = p.status === 'out' ? 'out' : (p.status === 'del' && String(p.id).indexOf('w:') === 0 ? 'del' : 'in');
-      sh.appendRow([now, clean_(p.id), clean_(p.name), p.phone ? "'" + String(p.phone).slice(0, 20) : '', clean_(p.kind), clean_(p.ref), '', st, dev]);
+      const st = ['out', 'call', 'uncall'].indexOf(p.status) >= 0 ? p.status : (p.status === 'del' && String(p.id).indexOf('w:') === 0 ? 'del' : 'in');
+      sh.appendRow([now, clean_(p.id), clean_(p.name), p.phone ? "'" + String(p.phone).slice(0, 20) : '', clean_(p.kind), clean_(p.ref), clean_(p.by), st, dev]);
     } else if (p.type === 'ci_add') {
       const name = String(p.name || '').trim();
       if (!name) return json_({ ok: false, err: 'name' });
