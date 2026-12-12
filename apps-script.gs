@@ -610,6 +610,23 @@ function ciGuests_() {
     });
     if (hit) guests.splice(i, 1);
   }
+  // Đánh dấu khách VIP (tab "VIP": Họ tên | SĐT | Ghi chú) để tặng quà
+  try {
+    const vs = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('VIP');
+    if (vs && vs.getLastRow() > 1) {
+      const V = vs.getRange(2, 1, vs.getLastRow() - 1, 3).getValues();
+      const vp = {}, vn = {};
+      V.forEach(function (r) {
+        const k = phoneKey_(r[1]), note = String(r[2] || 'VIP').trim();
+        if (k) vp[k] = note; else if (String(r[0]).trim()) vn[normName_(r[0])] = note;
+      });
+      guests.forEach(function (g) {
+        const k = phoneKey_(g.phone);
+        const hit = (k && vp[k]) || (!k && vn[normName_(g.name)]);
+        if (hit) g.vip = hit;
+      });
+    }
+  } catch (err) { console.error('VIP: ' + err); }
   const ev = ciEvents_(), state = {};
   ev.forEach(function (e) {
     if (e.id.indexOf('w:') === 0 && !state[e.id] && e.status !== 'out') {

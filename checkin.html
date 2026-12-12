@@ -32,7 +32,7 @@ button,input,select,textarea{font:inherit}
 .meta{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.4}
 .meta a{color:var(--g2);text-decoration:none;font-weight:500}
 .tag{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;margin-right:4px;vertical-align:1px}
-.t-f{background:#FFF1D6;color:#8A5A00}.t-w{background:#E6E1F5;color:#4B3A8C}.t-d{background:#FDE7E7;color:#A33}
+.t-f{background:#FFF1D6;color:#8A5A00}.t-w{background:#E6E1F5;color:#4B3A8C}.t-v{background:linear-gradient(90deg,#E6C987,#C9A45E);color:#0F3B27}.it.vip{border-color:#D9B56C;box-shadow:inset 4px 0 0 #D9B56C}.vipn{font-size:12px;color:#8A6A1F;font-weight:500;margin-top:3px}.t-d{background:#FDE7E7;color:#A33}
 .cb{flex:0 0 auto;border:0;border-radius:12px;padding:12px 14px;min-width:96px;font-weight:600;font-size:14px;background:var(--g);color:#fff}
 .cb{display:flex;align-items:center;gap:8px;justify-content:center}.bx{width:20px;height:20px;border-radius:6px;border:2px solid rgba(255,255,255,.85);display:grid;place-items:center;font-size:14px;line-height:1}
 .cb.in{background:#fff;color:var(--ok);border:1.5px solid var(--ok)}.cb.in .bx{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -79,6 +79,7 @@ button,input,select,textarea{font:inherit}
       <button data-f="all" class="on">Tất cả</button>
       <button data-f="no">Chưa đến</button>
       <button data-f="in">Đã đến</button>
+      <button data-f="vip">🎁 VIP</button>
       <button data-f="walk">Khách thêm</button>
     </div>
   </div>
@@ -151,15 +152,15 @@ function render(){
   const nIn = G.filter(g=>g.in).length;
   $('cIn').textContent = nIn; $('cAll').textContent = G.length;
   $('bar').style.width = (G.length ? nIn/G.length*100 : 0) + '%';
-  let L = G.filter(g => F==='all' || (F==='in' && g.in) || (F==='no' && !g.in) || (F==='walk' && g.kind==='Khách thêm'));
+  let L = G.filter(g => F==='all' || (F==='in' && g.in) || (F==='no' && !g.in) || (F==='walk' && g.kind==='Khách thêm') || (F==='vip' && g.vip));
   if(q) L = L.filter(g => norm(g.name).includes(q) || norm(g.with).includes(q) || (qd.length>=3 && String(g.phone).replace(/\D/g,'').includes(qd)));
   L.sort((a,b)=> (a.in-b.in) || norm(a.name).localeCompare(norm(b.name)));
   if(!L.length){ $('list').innerHTML = '<div class="empty">'+(q?'Không tìm thấy “'+esc($('q').value)+'”.<br><br><button class="cb" onclick="openAdd(true)">+ Thêm khách này</button>':'Không có khách nào.')+'</div>'; return; }
   $('list').innerHTML = L.map(g => {
-    const tags = (g.kind==='Đi cùng' ? '<span class="tag t-f">Đi cùng</span>' : '') + (g.kind==='Khách thêm' ? '<span class="tag t-w">Khách thêm</span>' : '') + (g.dup ? '<span class="tag t-d">ĐK '+(g.dup+1)+' lần</span>' : '');
+    const tags = (g.vip ? '<span class="tag t-v">🎁 QUÀ VIP</span>' : '') + (g.kind==='Đi cùng' ? '<span class="tag t-f">Đi cùng</span>' : '') + (g.kind==='Khách thêm' ? '<span class="tag t-w">Khách thêm</span>' : '') + (g.dup ? '<span class="tag t-d">ĐK '+(g.dup+1)+' lần</span>' : '');
     const ph = g.phone ? '<a href="tel:'+esc(g.phone.replace(/[^\d+]/g,''))+'">'+esc(g.phone)+'</a>' : '';
     const meta = [ph, g.with ? 'đi cùng '+esc(g.with) : '', g.ref ? 'GT: '+esc(g.ref) : '', g.note ? esc(g.note) : ''].filter(Boolean).join(' · ');
-    return '<div class="it'+(g.in?' in':'')+'"><div class="info"><div class="nm">'+tags+esc(g.name)+'</div><div class="meta">'+meta+'</div></div>'+
+    return '<div class="it'+(g.in?' in':'')+(g.vip?' vip':'')+'"><div class="info"><div class="nm">'+tags+esc(g.name)+'</div><div class="meta">'+meta+'</div>'+(g.vip?'<div class="vipn">'+esc(g.vip)+' · nhớ tặng quà VIP</div>':'')+'</div>'+
       '<button class="cb'+(g.in?' in':'')+'" '+(busy[g.id]?'disabled':'')+' onclick="toggle(\''+esc(g.id).replace(/'/g,"\\'")+'\')">'+'<span class="bx">'+(g.in?'✓':'')+'</span>'+(g.in?(g.at||'Đã đến'):'Check-in')+'</button></div>';
   }).join('');
 }
@@ -172,7 +173,7 @@ async function toggle(id){
     const r = await api('ci_set', {id, status: to, name: g.name, phone: g.phone, kind: g.kind, ref: g.ref});
     delete busy[id];
     if(!r.ok) throw 0;
-    apply(r); toast(to==='in' ? '✓ Đã check-in '+g.name : 'Đã huỷ check-in '+g.name);
+    apply(r); toast(to==='in' ? (g.vip?'🎁 '+g.name+' là khách VIP – nhớ tặng quà!':'✓ Đã check-in '+g.name) : 'Đã huỷ check-in '+g.name);
   }catch(e){ delete busy[id]; g.in = to!=='in'; render(); toast('Lỗi mạng, bấm lại giúp nhé'); }
 }
 
