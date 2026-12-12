@@ -588,13 +588,13 @@ function ciGuests_() {
     const f = String(r.friend || '').trim();
     if (f && !/^(không|khong|ko|0|-|no)$/i.test(f)) {
       const fpk = phoneKey_(f);
-      const fname = f.replace(/[\d\s.+()\-]{8,}/g, ' ').replace(/\s+/g, ' ').trim() || f;
+      const fname = f.replace(/[\d\s.+()\-]{8,}/g, ' ').replace(/\s+/g, ' ').replace(/[\s\u2013\u2014\-,:;.]+$/, '').trim() || f;
       const fk = fpk || normName_(fname);
       if (fpk && fpk === pk) { /* SĐT bạn đi cùng trùng người đăng ký: vẫn tính là 1 khách riêng theo tên */ }
       const fid = 'f:' + (pk || nk) + ':' + normName_(fname);
       if (fpk && byKey[fpk] && fpk !== pk) return; // bạn đi cùng đã tự đăng ký
       if (guests.some(function (x) { return x.id === fid; })) return;
-      if (normName_(fname) === nk) return; // tự ghi tên mình vào ô bạn đi cùng
+      if (normName_(fname) === nk || (fpk && fpk === pk && (' ' + nk).slice(-(normName_(fname).length + 1)) === ' ' + normName_(fname))) return; // tự ghi tên mình vào ô bạn đi cùng
       guests.push({ id: fid, name: fname, phone: fpk && fpk !== pk ? f.replace(/[^\d+]/g, '') : '', ref: r.referrer,
         attend: r.attend, kind: 'Đi cùng', with: r.name.trim(), dup: 0 });
     }
