@@ -124,7 +124,7 @@ async function api(type, data){
 
 async function tryKey(k){
   k = String(k||'').trim(); if(!k) return;
-  $('gerr').textContent = 'Đang kiểm tra…';
+  
   KEY = k;
   try{
     const r = await api('ci_list');
@@ -210,14 +210,7 @@ $('tabs').onclick = e => { const b=e.target.closest('button'); if(!b) return; F=
 setInterval(()=>{ if(lastSync) $('sync').textContent = 'Cập nhật '+Math.round((Date.now()-lastSync)/1000)+' giây trước'; }, 1000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && KEY) refresh(); });
 
-(function init(){
-  let k = '';
-  const m = location.hash.match(/k=([^&]+)/);
-  if(m){ k = decodeURIComponent(m[1]); history.replaceState(null,'',location.pathname); }
-  if(!k){ try{ k = localStorage.getItem(LS)||''; }catch(e){} }
-  $('gate').style.display='flex';
-  if(k){ $('gk').value=''; tryKey(k); }
-})();
+(function init(){ if(location.hash) history.replaceState(null,'',location.pathname); tryKey('open'); })();
 </script>
 </body>
 </html>

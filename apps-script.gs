@@ -626,7 +626,7 @@ function ciGuests_() {
 }
 
 function handleCheckin_(p) {
-  if (!p.key || sha256Hex_(p.key) !== CHECKIN_KEY_SHA256) return json_({ ok: false, err: 'key' });
+  // Không yêu cầu mã truy cập (theo yêu cầu BTC). Trang /checkin không đăng công khai.
   const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss');
   if (p.type === 'ci_list') return json_({ ok: true, guests: ciGuests_(), now: now });
   const lock = LockService.getScriptLock();
